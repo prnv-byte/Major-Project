@@ -5,13 +5,13 @@
 ---
 
 ## Last Updated
-20 December 2026 — Phase 2 signed off (commit fd185a7, 18 tests). Phase 3 code written and tested on a synthetic domain; real-artifact gate pending.
+21 December 2026 — Phase 3 verified on real artifacts (service, CLI, curl checks; 41/42 tests, one test file was an old copy). Phase 4 verifier written and tested on synthetic domains; real gate pending.
 
 ## Project
 Privacy-Preserving Medical/Financial Risk Prediction using ZKML. This is the **major project**; there is no minor project in this plan.
 
 ## Current Phase
-**Phase 3 — Local Inference, Proof Client and Local Service** (code written; sample records and the real-artifact gate pending). Phases 1 and 2 are complete.
+**Phase 4 — Flask Verifier API** (code written; real-artifact gate pending). Phase 3 awaits its commit. Phases 1 and 2 are complete.
 
 ## Completed
 - Planning docs (PRD, Architecture, Rules, Phases, Design) written and reviewed three times (raw-data boundary, claim-only circuit, derived claim, model pinning, CV wording, test-circuit locations).
@@ -46,13 +46,17 @@ Privacy-Preserving Medical/Financial Risk Prediction using ZKML. This is the **m
 - Phase 2 signed off: commit fd185a7, 18 tests pass, vk.key tracked and pk.key/kzg.srs/test-only circuits untracked (git-hygiene test patched to allow the two vk.key files).
 - Phase 3 code: `client/infer_and_prove.py` (strict record validation, imputation + one-hot outside the proof, inline-JSON witness input, RAM-backed private temp dir deleted in `finally`, local self-verify, float-vs-circuit claim cross-check), `client/local_service.py` (127.0.0.1 only; loopback peer, Host and Origin checks, JSON-only 64 KB bodies, one proof at a time; GET /domains and POST /predict-and-prove), `client/make_sample_records.py`, `tests/test_local_service.py` (20 tests pass on a synthetic domain: real proof round trip, no record in logs or on disk, failures leak nothing, non-loopback and bad Origin refused, CORS, strict contract), `tests/test_phase3_done.py` (real artifacts).
 
+- Phase 3 run on real artifacts: sample records generated (financial: low_risk, high_risk, borderline; medical: the same plus borderline_with_missing_values), CLI proved a medical sample in 3.19 s including startup, service proof 1.5 s, GET /domains shows no paths or keys, bad bodies get 400. The borderline samples are within about 0.002 of the threshold and still agree with the float model (financial -0.798 vs -0.800; medical -0.956 and -0.942 vs -0.944), but they would be fragile if scales were ever recompiled.
+- Phase 4 code: `server/verifier.py` (loads only vk.key, settings.json, kzg.srs; derives the claim bit from the proof's single instance, which must be 0 or 1; public_output must equal the proof's own instances; EZKL exceptions become valid=false), `server/routes/verify.py` (the only route: POST /verify, exactly { domain, proof, public_output }, else 400), `server/app.py` (port 5002, `--host` option, CORS for the frontend origin only), `tests/test_verifier.py` (20 tests pass on two synthetic domains, with a verifier directory that holds no pk.key or model; includes tampered proof, tampered instance, lying public_output, cross-domain, altered weights, extra fields, garbage proofs, claim-fails-is-not-a-pass), `tests/test_phase4_done.py` (real artifacts, incl. an altered-weights circuit compiled under tests/circuits/<domain>/altered). The synthetic verifier tests take about 2.5 minutes.
+
 ## In Progress
-- Phase 3: patch config (nullable Pima features), generate sample records, run `tests/test_phase3_done.py`, commit.
+- Phase 3 sign-off: restore the 3-test `tests/test_compile_synthetic.py` (from phase2_step3.zip), run all tests (expect 42), commit.
+- Phase 4: unzip phase4.zip, run `tests/test_phase4_done.py`, commit.
 - Loose end from Phase 1: confirm the Pima CC0 licence on the Kaggle page and fix the last line of the medical report if it differs.
 
 ## Next Steps
-1. Finish Phase 3 sign-off (above).
-2. Phase 4: `server/` Flask verifier with only POST /verify accepting exactly { domain, proof, public_output }. Load vk.key + settings.json + SRS per domain; `ezkl.verify` RAISES on invalid proofs, catch it and return valid=false. Derive the claim from `proof["instances"][0][0]` (32-byte little-endian hex, nonzero low byte 01 = holds); public_output must equal the proof's own instances or the result is invalid. Tests: valid, tampered, cross-domain, extra fields, claim-fails case, tampered public_output, altered-weights circuit under tests/circuits/<domain>/ (the pinning test is already proven in tests/test_compile_synthetic.py).
+1. Finish Phase 3 and Phase 4 sign-off.
+2. Phase 5: React (Vite) frontend: fetch schema from GET http://127.0.0.1:5001/domains; send { domain, record } only to the local service; relay { domain, proof, public_output } to POST http://127.0.0.1:5002/verify; three result states (invalid / verified+holds / verified+fails) with the domain disclaimer; explicit "local prover not reachable" error state with retry; pipeline status (Local inference, Proof generation, Verification) per Design.md. Dev origin http://localhost:5173 is already allowed by both services.
 
 ## Key Decisions Made
 - **Phase 2: option A.** Standardisation is folded into the first layer, so the circuit input is raw-unit numeric values (after imputation) plus one-hot columns. Imputation and one-hot encoding stay outside the proof. Fallback to option B only if decisions mismatch on the full test set.
