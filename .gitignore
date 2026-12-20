@@ -1,0 +1,15 @@
+# secrets
+.env
+*.env
+# python
+__pycache__/
+.pytest_cache/
+.venv/
+# data and heavy artifacts
+model/data/*/*
+!model/data/*/.gitkeep
+circuit/*/pk.key
+circuit/*/*.srs
+tests/circuits/*/*
+benchmarks/circuits/*
+node_modules/

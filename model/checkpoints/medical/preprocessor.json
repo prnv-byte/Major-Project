@@ -1,0 +1,54 @@
+{
+  "numeric": [
+    "pregnancies",
+    "glucose",
+    "blood_pressure",
+    "skin_thickness",
+    "insulin",
+    "bmi",
+    "diabetes_pedigree",
+    "age"
+  ],
+  "categorical": [],
+  "median": {
+    "pregnancies": 3.0,
+    "glucose": 118.0,
+    "blood_pressure": 72.0,
+    "skin_thickness": 29.0,
+    "insulin": 125.5,
+    "bmi": 32.4,
+    "diabetes_pedigree": 0.378,
+    "age": 29.0
+  },
+  "mean": {
+    "pregnancies": 3.8496932515337425,
+    "glucose": 122.27453987730061,
+    "blood_pressure": 72.3021472392638,
+    "skin_thickness": 28.93558282208589,
+    "insulin": 139.84969325153375,
+    "bmi": 32.60720858895706,
+    "diabetes_pedigree": 0.47652453987730053,
+    "age": 33.328220858895705
+  },
+  "std": {
+    "pregnancies": 3.32891909782937,
+    "glucose": 30.333318491023327,
+    "blood_pressure": 12.076156411357553,
+    "skin_thickness": 8.665680004269257,
+    "insulin": 81.63361558302707,
+    "bmi": 6.8299655658968925,
+    "diabetes_pedigree": 0.3346675591757671,
+    "age": 11.725762152698255
+  },
+  "categories": {},
+  "feature_names": [
+    "pregnancies",
+    "glucose",
+    "blood_pressure",
+    "skin_thickness",
+    "insulin",
+    "bmi",
+    "diabetes_pedigree",
+    "age"
+  ]
+}

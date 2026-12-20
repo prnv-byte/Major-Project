@@ -1,0 +1,14 @@
+{
+  "candidate": "logreg",
+  "hidden": [],
+  "threshold": 0.31,
+  "threshold_logit": -0.8001193001121131,
+  "mode": "cv",
+  "scores": {
+    "logreg": 0.7743417366946779,
+    "nn_8": 0.7260636019113529,
+    "nn_8_4": 0.7009853353105948
+  },
+  "seed": 42,
+  "input_dim": 54
+}

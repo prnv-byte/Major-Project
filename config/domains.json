@@ -1,0 +1,420 @@
+{
+  "financial": {
+    "name": "financial",
+    "display_name": "Credit risk",
+    "dataset": {
+      "name": "German Credit (Statlog)",
+      "raw_file": "model/data/financial/german.data",
+      "target": "1 = bad credit risk (high risk), 0 = good"
+    },
+    "excluded_features": [
+      "personal_status_sex",
+      "age",
+      "foreign_worker"
+    ],
+    "threshold_policy": {
+      "method": "max_f1"
+    },
+    "claim_text_holds": "Credit risk is below the threshold",
+    "claim_text_fails": "Credit risk is not below the threshold",
+    "disclaimer": "Demonstration only. Not a credit decision.",
+    "circuit_dir": "circuit/financial",
+    "features": [
+      {
+        "name": "duration_months",
+        "type": "number",
+        "min": 4.0,
+        "max": 60.0
+      },
+      {
+        "name": "credit_amount",
+        "type": "number",
+        "min": 276.0,
+        "max": 15945.0
+      },
+      {
+        "name": "installment_rate",
+        "type": "number",
+        "min": 1.0,
+        "max": 4.0
+      },
+      {
+        "name": "residence_since",
+        "type": "number",
+        "min": 1.0,
+        "max": 4.0
+      },
+      {
+        "name": "existing_credits",
+        "type": "number",
+        "min": 1.0,
+        "max": 4.0
+      },
+      {
+        "name": "people_liable",
+        "type": "number",
+        "min": 1.0,
+        "max": 2.0
+      },
+      {
+        "name": "status_checking",
+        "type": "category",
+        "options": [
+          {
+            "value": "A11",
+            "label": "A11"
+          },
+          {
+            "value": "A12",
+            "label": "A12"
+          },
+          {
+            "value": "A13",
+            "label": "A13"
+          },
+          {
+            "value": "A14",
+            "label": "A14"
+          }
+        ]
+      },
+      {
+        "name": "credit_history",
+        "type": "category",
+        "options": [
+          {
+            "value": "A30",
+            "label": "A30"
+          },
+          {
+            "value": "A31",
+            "label": "A31"
+          },
+          {
+            "value": "A32",
+            "label": "A32"
+          },
+          {
+            "value": "A33",
+            "label": "A33"
+          },
+          {
+            "value": "A34",
+            "label": "A34"
+          }
+        ]
+      },
+      {
+        "name": "purpose",
+        "type": "category",
+        "options": [
+          {
+            "value": "A40",
+            "label": "A40"
+          },
+          {
+            "value": "A41",
+            "label": "A41"
+          },
+          {
+            "value": "A410",
+            "label": "A410"
+          },
+          {
+            "value": "A42",
+            "label": "A42"
+          },
+          {
+            "value": "A43",
+            "label": "A43"
+          },
+          {
+            "value": "A44",
+            "label": "A44"
+          },
+          {
+            "value": "A45",
+            "label": "A45"
+          },
+          {
+            "value": "A46",
+            "label": "A46"
+          },
+          {
+            "value": "A48",
+            "label": "A48"
+          },
+          {
+            "value": "A49",
+            "label": "A49"
+          }
+        ]
+      },
+      {
+        "name": "savings",
+        "type": "category",
+        "options": [
+          {
+            "value": "A61",
+            "label": "A61"
+          },
+          {
+            "value": "A62",
+            "label": "A62"
+          },
+          {
+            "value": "A63",
+            "label": "A63"
+          },
+          {
+            "value": "A64",
+            "label": "A64"
+          },
+          {
+            "value": "A65",
+            "label": "A65"
+          }
+        ]
+      },
+      {
+        "name": "employment_since",
+        "type": "category",
+        "options": [
+          {
+            "value": "A71",
+            "label": "A71"
+          },
+          {
+            "value": "A72",
+            "label": "A72"
+          },
+          {
+            "value": "A73",
+            "label": "A73"
+          },
+          {
+            "value": "A74",
+            "label": "A74"
+          },
+          {
+            "value": "A75",
+            "label": "A75"
+          }
+        ]
+      },
+      {
+        "name": "other_debtors",
+        "type": "category",
+        "options": [
+          {
+            "value": "A101",
+            "label": "A101"
+          },
+          {
+            "value": "A102",
+            "label": "A102"
+          },
+          {
+            "value": "A103",
+            "label": "A103"
+          }
+        ]
+      },
+      {
+        "name": "property",
+        "type": "category",
+        "options": [
+          {
+            "value": "A121",
+            "label": "A121"
+          },
+          {
+            "value": "A122",
+            "label": "A122"
+          },
+          {
+            "value": "A123",
+            "label": "A123"
+          },
+          {
+            "value": "A124",
+            "label": "A124"
+          }
+        ]
+      },
+      {
+        "name": "other_installment_plans",
+        "type": "category",
+        "options": [
+          {
+            "value": "A141",
+            "label": "A141"
+          },
+          {
+            "value": "A142",
+            "label": "A142"
+          },
+          {
+            "value": "A143",
+            "label": "A143"
+          }
+        ]
+      },
+      {
+        "name": "housing",
+        "type": "category",
+        "options": [
+          {
+            "value": "A151",
+            "label": "A151"
+          },
+          {
+            "value": "A152",
+            "label": "A152"
+          },
+          {
+            "value": "A153",
+            "label": "A153"
+          }
+        ]
+      },
+      {
+        "name": "job",
+        "type": "category",
+        "options": [
+          {
+            "value": "A171",
+            "label": "A171"
+          },
+          {
+            "value": "A172",
+            "label": "A172"
+          },
+          {
+            "value": "A173",
+            "label": "A173"
+          },
+          {
+            "value": "A174",
+            "label": "A174"
+          }
+        ]
+      },
+      {
+        "name": "telephone",
+        "type": "category",
+        "options": [
+          {
+            "value": "A191",
+            "label": "A191"
+          },
+          {
+            "value": "A192",
+            "label": "A192"
+          }
+        ]
+      }
+    ],
+    "model": {
+      "candidate": "logreg",
+      "hidden": [],
+      "input_dim": 54,
+      "checkpoint": "model/checkpoints/financial/model.pt",
+      "preprocessor": "model/checkpoints/financial/preprocessor.json"
+    },
+    "threshold": {
+      "probability": 0.31,
+      "logit": -0.8001193001121131,
+      "policy": {
+        "method": "max_f1"
+      },
+      "claim_holds_when": "probability < threshold"
+    },
+    "frozen": true
+  },
+  "medical": {
+    "name": "medical",
+    "display_name": "Diabetes risk",
+    "dataset": {
+      "name": "Pima Indians Diabetes",
+      "raw_file": "model/data/medical/pima-indians-diabetes.csv",
+      "target": "1 = diabetes (high risk), 0 = no diabetes"
+    },
+    "excluded_features": [],
+    "threshold_policy": {
+      "method": "min_recall",
+      "target": 0.8
+    },
+    "claim_text_holds": "Diabetes risk is below the threshold",
+    "claim_text_fails": "Diabetes risk is not below the threshold",
+    "disclaimer": "Demonstration only. Not a medical diagnosis.",
+    "circuit_dir": "circuit/medical",
+    "features": [
+      {
+        "name": "pregnancies",
+        "type": "number",
+        "min": 0.0,
+        "max": 17.0
+      },
+      {
+        "name": "glucose",
+        "type": "number",
+        "min": 44.0,
+        "max": 199.0
+      },
+      {
+        "name": "blood_pressure",
+        "type": "number",
+        "min": 24.0,
+        "max": 122.0
+      },
+      {
+        "name": "skin_thickness",
+        "type": "number",
+        "min": 7.0,
+        "max": 99.0
+      },
+      {
+        "name": "insulin",
+        "type": "number",
+        "min": 15.0,
+        "max": 744.0
+      },
+      {
+        "name": "bmi",
+        "type": "number",
+        "min": 18.2,
+        "max": 67.1
+      },
+      {
+        "name": "diabetes_pedigree",
+        "type": "number",
+        "min": 0.084,
+        "max": 2.329
+      },
+      {
+        "name": "age",
+        "type": "number",
+        "min": 21.0,
+        "max": 81.0
+      }
+    ],
+    "model": {
+      "candidate": "logreg",
+      "hidden": [],
+      "input_dim": 8,
+      "checkpoint": "model/checkpoints/medical/model.pt",
+      "preprocessor": "model/checkpoints/medical/preprocessor.json"
+    },
+    "threshold": {
+      "probability": 0.28,
+      "logit": -0.9444616088408512,
+      "policy": {
+        "method": "min_recall",
+        "target": 0.8
+      },
+      "claim_holds_when": "probability < threshold"
+    },
+    "frozen": true
+  }
+}
