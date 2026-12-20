@@ -1,0 +1,19 @@
+{
+  "duration_months": 54,
+  "credit_amount": 15945,
+  "installment_rate": 3,
+  "residence_since": 4,
+  "existing_credits": 1,
+  "people_liable": 1,
+  "status_checking": "A12",
+  "credit_history": "A30",
+  "purpose": "A49",
+  "savings": "A61",
+  "employment_since": "A72",
+  "other_debtors": "A101",
+  "property": "A124",
+  "other_installment_plans": "A143",
+  "housing": "A151",
+  "job": "A173",
+  "telephone": "A192"
+}

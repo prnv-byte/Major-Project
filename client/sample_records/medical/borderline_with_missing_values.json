@@ -1,0 +1,10 @@
+{
+  "pregnancies": 4,
+  "glucose": 123,
+  "blood_pressure": 62,
+  "skin_thickness": null,
+  "insulin": null,
+  "bmi": 32,
+  "diabetes_pedigree": 0.226,
+  "age": 35
+}

@@ -5,13 +5,13 @@
 ---
 
 ## Last Updated
-20 December 2026 — Phase 2 circuits compiled and verified against the full test split for both domains; sign-off pending.
+20 December 2026 — Phase 2 signed off (commit fd185a7, 18 tests). Phase 3 code written and tested on a synthetic domain; real-artifact gate pending.
 
 ## Project
 Privacy-Preserving Medical/Financial Risk Prediction using ZKML. This is the **major project**; there is no minor project in this plan.
 
 ## Current Phase
-**Phase 2 — ONNX Export & EZKL Circuit Compilation** (complete pending sign-off: gate test and commit). Next: Phase 3.
+**Phase 3 — Local Inference, Proof Client and Local Service** (code written; sample records and the real-artifact gate pending). Phases 1 and 2 are complete.
 
 ## Completed
 - Planning docs (PRD, Architecture, Rules, Phases, Design) written and reviewed three times (raw-data boundary, claim-only circuit, derived claim, model pinning, CV wording, test-circuit locations).
@@ -43,14 +43,16 @@ Privacy-Preserving Medical/Financial Risk Prediction using ZKML. This is the **m
 
 - Phase 2 step 3 run for real. Financial: claim agreement 150/150, score max error 2.30e-03, 10 proofs verified. Medical: claim agreement 116/116, score max error 2.42e-03, 10 proofs verified. Tolerance 0.01 logit was declared in advance; scales were chosen on train+validation only. Reports: model/reports/circuit_report_<domain>.md. 16 tests pass.
 
+- Phase 2 signed off: commit fd185a7, 18 tests pass, vk.key tracked and pk.key/kzg.srs/test-only circuits untracked (git-hygiene test patched to allow the two vk.key files).
+- Phase 3 code: `client/infer_and_prove.py` (strict record validation, imputation + one-hot outside the proof, inline-JSON witness input, RAM-backed private temp dir deleted in `finally`, local self-verify, float-vs-circuit claim cross-check), `client/local_service.py` (127.0.0.1 only; loopback peer, Host and Origin checks, JSON-only 64 KB bodies, one proof at a time; GET /domains and POST /predict-and-prove), `client/make_sample_records.py`, `tests/test_local_service.py` (20 tests pass on a synthetic domain: real proof round trip, no record in logs or on disk, failures leak nothing, non-loopback and bad Origin refused, CORS, strict contract), `tests/test_phase3_done.py` (real artifacts).
+
 ## In Progress
-- Phase 2 sign-off: add `tests/test_phase2_done.py`, patch the git-hygiene test to allow `circuit/<domain>/vk.key`, run pytest, commit.
+- Phase 3: patch config (nullable Pima features), generate sample records, run `tests/test_phase3_done.py`, commit.
 - Loose end from Phase 1: confirm the Pima CC0 licence on the Kaggle page and fix the last line of the medical report if it differs.
 
 ## Next Steps
-1. Sign off Phase 2 (above).
-2. Phase 3: `client/infer_and_prove.py --domain` and `client/local_service.py` (127.0.0.1 only; POST /predict-and-prove, GET /domains; CORS limited to the frontend's local origin; never log or store the record). The client must apply imputation and one-hot encoding itself, then feed raw-unit numeric values to the circuit (see model/circuit_io.py). Create 3+ sample records per domain under client/sample_records/.
-3. Remember for Phase 4: the verifier needs vk.key, settings.json and the SRS (kzg.srs is gitignored; fetch with ezkl.get_srs, async). `verify()` raises on invalid proofs.
+1. Finish Phase 3 sign-off (above).
+2. Phase 4: `server/` Flask verifier with only POST /verify accepting exactly { domain, proof, public_output }. Load vk.key + settings.json + SRS per domain; `ezkl.verify` RAISES on invalid proofs, catch it and return valid=false. Derive the claim from `proof["instances"][0][0]` (32-byte little-endian hex, nonzero low byte 01 = holds); public_output must equal the proof's own instances or the result is invalid. Tests: valid, tampered, cross-domain, extra fields, claim-fails case, tampered public_output, altered-weights circuit under tests/circuits/<domain>/ (the pinning test is already proven in tests/test_compile_synthetic.py).
 
 ## Key Decisions Made
 - **Phase 2: option A.** Standardisation is folded into the first layer, so the circuit input is raw-unit numeric values (after imputation) plus one-hot columns. Imputation and one-hot encoding stay outside the proof. Fallback to option B only if decisions mismatch on the full test set.
@@ -68,6 +70,11 @@ Privacy-Preserving Medical/Financial Risk Prediction using ZKML. This is the **m
 - Both selected models are logistic regression, so circuits will be small.
 
 ## Known Gotchas / Things to Remember
+- **EZKL error messages can contain private inputs** (a failed `prove()` echoed the witness). Never log or return `str(exception)` in the client or service; log only the exception class name.
+- **`ezkl.prove()` returns a dict with only `instances` and a hex `proof`; that dict does NOT verify.** Read the proof FILE it writes (full format: protocol, instances, proof, hex_proof, split, pretty_public_inputs, timestamp, version) and send that as the `proof` payload. The proof file contains no private inputs (`pretty_public_inputs.inputs` is empty).
+- `gen_witness` accepts the input as an inline JSON string (no input file). `prove` needs a witness FILE containing the private inputs, so it is written to /dev/shm (RAM-backed; override with ZK_TMPDIR) and deleted in a `finally`. On systems without /dev/shm it falls back to the system temp dir, briefly.
+- Service contract: `public_output` = the proof's own `instances`. Frontend origin defaults to http://localhost:5173 and http://127.0.0.1:5173 (env ZK_FRONTEND_ORIGINS); service port 5001 (env ZK_LOCAL_PORT).
+- Sample records come from rows of the public datasets (train+validation only). Pima features with missing values are `nullable` in the config (patched by hand; frozen artifacts unchanged).
 - **EZKL 23.0.5 API (verified in a prototype):**
   - `PyRunArgs` defaults: input_visibility `public` (MUST set `private`), param_visibility `fixed` (keep), output_visibility `public`, input/param scale 7, logrows 17, check_mode `unsafe`.
   - Functions are synchronous except `get_srs`, which must run inside `asyncio.run(...)` and downloads from kzg.ezkl.xyz (needs network). `gen_srs` is for tests only (insecure).
