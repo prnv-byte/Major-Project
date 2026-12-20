@@ -1,0 +1,140 @@
+{
+  "ezkl_version": "23.0.5",
+  "input_scale": 9,
+  "param_scale": 16,
+  "logrows": 10,
+  "visibility": {
+    "input": "private",
+    "param": "fixed",
+    "output": "public"
+  },
+  "srs_source": "ezkl_public_srs",
+  "threshold_logit": -0.9444616088408512,
+  "scale_search": [
+    {
+      "input_scale": 4,
+      "param_scale": 16,
+      "records": 500,
+      "witness_failures": 0,
+      "claim_flips": 1,
+      "max_abs_score_error": 0.028801918029785156
+    },
+    {
+      "input_scale": 4,
+      "param_scale": 18,
+      "records": 500,
+      "witness_failures": 0,
+      "claim_flips": 1,
+      "max_abs_score_error": 0.02841472625732422
+    },
+    {
+      "input_scale": 4,
+      "param_scale": 20,
+      "records": 500,
+      "witness_failures": 0,
+      "claim_flips": 1,
+      "max_abs_score_error": 0.0286102294921875
+    },
+    {
+      "input_scale": 5,
+      "param_scale": 16,
+      "records": 500,
+      "witness_failures": 0,
+      "claim_flips": 2,
+      "max_abs_score_error": 0.014079570770263672
+    },
+    {
+      "input_scale": 5,
+      "param_scale": 18,
+      "records": 500,
+      "witness_failures": 0,
+      "claim_flips": 2,
+      "max_abs_score_error": 0.014503955841064453
+    },
+    {
+      "input_scale": 5,
+      "param_scale": 20,
+      "records": 500,
+      "witness_failures": 0,
+      "claim_flips": 2,
+      "max_abs_score_error": 0.014297962188720703
+    },
+    {
+      "input_scale": 6,
+      "param_scale": 16,
+      "records": 500,
+      "witness_failures": 0,
+      "claim_flips": 2,
+      "max_abs_score_error": 0.007388114929199219
+    },
+    {
+      "input_scale": 6,
+      "param_scale": 18,
+      "records": 500,
+      "witness_failures": 0,
+      "claim_flips": 2,
+      "max_abs_score_error": 0.007395267486572266
+    },
+    {
+      "input_scale": 6,
+      "param_scale": 19,
+      "records": 500,
+      "witness_failures": 0,
+      "claim_flips": 2,
+      "max_abs_score_error": 0.007286548614501953
+    },
+    {
+      "input_scale": 7,
+      "param_scale": 16,
+      "records": 500,
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.004122734069824219
+    },
+    {
+      "input_scale": 7,
+      "param_scale": 18,
+      "records": 500,
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.0037746429443359375
+    },
+    {
+      "input_scale": 8,
+      "param_scale": 16,
+      "records": 500,
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.0030107498168945312
+    },
+    {
+      "input_scale": 8,
+      "param_scale": 17,
+      "records": 500,
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.0034809112548828125
+    },
+    {
+      "input_scale": 9,
+      "param_scale": 16,
+      "records": 500,
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.0015707015991210938
+    },
+    {
+      "input_scale": 10,
+      "param_scale": 15,
+      "records": 500,
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.00200653076171875
+    }
+  ],
+  "smoke_test": {
+    "prove_seconds": 2.04,
+    "verify_seconds": 0.017,
+    "proof_bytes": 62052
+  }
+}

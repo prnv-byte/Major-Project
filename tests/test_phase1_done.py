@@ -49,5 +49,5 @@ def test_git_hygiene():
     files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
     bad = [f for f in files
            if (f.startswith("model/data/") and not f.endswith(".gitkeep"))
-           or f.endswith((".key", ".srs")) or Path(f).name == ".env" or ".venv/" in f]
+           or (f.endswith((".key", ".srs")) and f not in {"circuit/financial/vk.key", "circuit/medical/vk.key"}) or Path(f).name == ".env" or ".venv/" in f]
     assert not bad, bad
