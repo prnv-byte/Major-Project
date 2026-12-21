@@ -389,13 +389,15 @@
         "type": "number",
         "min": 18.2,
         "max": 67.1,
-        "nullable": true
+        "nullable": true,
+        "label": "BMI"
       },
       {
         "name": "diabetes_pedigree",
         "type": "number",
         "min": 0.084,
-        "max": 2.329
+        "max": 2.329,
+        "label": "Diabetes pedigree function"
       },
       {
         "name": "age",

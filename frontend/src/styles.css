@@ -1,0 +1,49 @@
+:root {
+  --bg: #0b0e14; --surface: #151a24; --border: #232838;
+  --local: #2dd4bf; --verifier: #7c6cf5; --error: #f87171; --ok: #4ade80;
+  --text: #e5e7eb; --muted: #8b93a7;
+  --font: Inter, "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 var(--font); }
+.page { max-width: 880px; margin: 0 auto; padding: 32px 20px 64px; display: grid; gap: 20px; }
+h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 0; }
+.muted, .label, .hint { color: var(--muted); font-size: 14px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+.card.local { border-top: 2px solid var(--local); }
+.card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 12px; }
+.badge { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--local); color: var(--local); }
+.segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; width: fit-content; }
+.seg { background: var(--surface); color: var(--muted); border: 0; padding: 10px 18px; font: inherit; cursor: pointer; }
+.seg.active { background: var(--local); color: #05201c; font-weight: 600; }
+.seg:disabled { opacity: .5; cursor: not-allowed; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 16px 0 20px; }
+.field { display: grid; gap: 6px; font-size: 14px; }
+input, select { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 9px 10px; font: inherit; }
+input:focus, select:focus, button:focus-visible { outline: 2px solid var(--local); outline-offset: 1px; }
+input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--error); }
+.error-text { color: var(--error); }
+button { font: inherit; border-radius: 6px; cursor: pointer; }
+.primary { background: var(--local); color: #05201c; border: 0; padding: 11px 20px; font-weight: 600; }
+.primary:disabled { opacity: .5; cursor: not-allowed; }
+.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); padding: 6px 12px; }
+.pipeline { list-style: none; display: flex; gap: 12px; padding: 0; margin: 0; flex-wrap: wrap; }
+.step { flex: 1 1 200px; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); transition: opacity .25s ease-out, border-color .25s ease-out; }
+.step .mark { grid-row: span 2; font-size: 20px; align-self: center; }
+.step-state { color: var(--muted); font-size: 13px; }
+.step.local.active, .step.local.done { border-color: var(--local); } .step.local .mark { color: var(--local); }
+.step.verifier.active, .step.verifier.done { border-color: var(--verifier); } .step.verifier .mark { color: var(--verifier); }
+.step.pending { opacity: .55; } .step.error { border-color: var(--error); } .step.error .mark { color: var(--error); }
+.console { border-top: 2px solid var(--local); }
+.mono { font-family: var(--mono); font-size: 13px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 12px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; margin: 0 0 12px; }
+.result { animation: fade .3s ease-out; }
+.result-title { display: flex; align-items: center; gap: 10px; }
+.result-icon { font-size: 26px; }
+.result.holds { border-left: 4px solid var(--ok); } .result.holds .result-icon { color: var(--ok); }
+.result.fails { border-left: 4px solid var(--verifier); } .result.fails .result-icon { color: var(--verifier); }
+.result.invalid { border-left: 4px solid var(--error); } .result.invalid .result-icon { color: var(--error); }
+.claim { font-size: 18px; }
+.disclaimer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); padding-top: 12px; margin-bottom: 0; }
+.error-panel { border-left: 4px solid var(--error); }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
