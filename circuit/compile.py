@@ -58,9 +58,9 @@ def run_witness(compiled, out_scales: list, record: np.ndarray, work: Path) -> l
     return [float(ezkl.felt_to_float(o[0], s)) for o, s in zip(wit["outputs"], out_scales)]
 
 
-def select_scales(score_onnx, X: np.ndarray, threshold_logit: float, work: Path, pairs=None,
-                  n_hard: int = 300, n_random: int = 200, seed: int = 42) -> tuple:
-    """Pick the scale pair with no witness failures and no claim flips on hard + random records."""
+def evaluate_scales(score_onnx, X: np.ndarray, threshold_logit: float, work: Path, pairs=None,
+                    n_hard: int = 300, n_random: int = 200, seed: int = 42) -> list:
+    """For each scale pair: witness failures, claim flips and max score error on hard (near-threshold) + random records."""
     pairs = pairs or CANDIDATE_SCALES
     sess = ort.InferenceSession(str(score_onnx))
     ref = np.array([sess.run(["score", "claim"], {"input": r[None, :].astype(np.float32)}) for r in X], dtype=object)
@@ -90,11 +90,23 @@ def select_scales(score_onnx, X: np.ndarray, threshold_logit: float, work: Path,
         table.append({"input_scale": pair[0], "param_scale": pair[1], "records": int(len(idx)),
                       "witness_failures": fails, "claim_flips": flips, "max_abs_score_error": max_err})
         print(f"  scales {pair}: failures {fails}, claim flips {flips}, max score error {max_err:.2e}", flush=True)
+    return table
+
+
+def best_valid(table: list):
+    """Row with zero failures and zero flips and the smallest score error (ties: smaller scale sum), or None."""
     ok = [r for r in table if r["witness_failures"] == 0 and r["claim_flips"] == 0]
-    if not ok:
+    return min(ok, key=lambda r: (r["max_abs_score_error"], r["input_scale"] + r["param_scale"])) if ok else None
+
+
+def select_scales(score_onnx, X: np.ndarray, threshold_logit: float, work: Path, pairs=None,
+                  n_hard: int = 300, n_random: int = 200, seed: int = 42) -> tuple:
+    """Pick the scale pair with no witness failures and no claim flips on hard + random records."""
+    table = evaluate_scales(score_onnx, X, threshold_logit, work, pairs, n_hard, n_random, seed)
+    best = best_valid(table)
+    if best is None:
         raise RuntimeError("No candidate scale pair gives zero failures and zero claim flips. "
                            "Widen CANDIDATE_SCALES or fall back to option B (standardisation outside the circuit).")
-    best = min(ok, key=lambda r: (r["max_abs_score_error"], r["input_scale"] + r["param_scale"]))
     return (best["input_scale"], best["param_scale"]), table
 
 

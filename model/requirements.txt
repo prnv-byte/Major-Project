@@ -7,3 +7,4 @@ onnx
 onnxruntime
 ezkl
 flask
+matplotlib

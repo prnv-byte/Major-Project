@@ -1,0 +1,2681 @@
+{
+  "metadata": {
+    "environment": {
+      "timestamp_utc": "2026-12-21T14:31:16+00:00",
+      "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+      "cpu": "AMD Ryzen 3 5300U with Radeon Graphics",
+      "cpu_count": 8,
+      "memory_gb": 6.6,
+      "python": "3.14.4",
+      "ezkl": "23.0.5",
+      "onnxruntime": "1.32.0",
+      "onnx": "1.23.2",
+      "numpy": "2.5.5",
+      "torch": "2.15.0+cpu",
+      "git_commit": "50d1960f3addb605d1ae792ff0d842b6531e2522"
+    },
+    "args": {
+      "domain": "both",
+      "axis": "both",
+      "repeats": 5,
+      "quick": false,
+      "insecure_test_srs": false,
+      "prune": false,
+      "out_dir": "/home/prnv/zkml-risk-prediction/benchmarks/results"
+    },
+    "repeats": 5,
+    "seed": 42,
+    "records_per_scale_check": 100,
+    "timing_record": "first train+validation row of each domain",
+    "note": "model_size networks are benchmark-only (not selected, no accuracy reported); times include key/SRS loading",
+    "finished_utc": "2026-12-21T14:44:05+00:00"
+  },
+  "rows": [
+    {
+      "domain": "financial",
+      "axis": "model_size",
+      "variant": "logreg",
+      "hidden_layers": "none",
+      "n_params": 55,
+      "input_scale": 4,
+      "param_scale": 20,
+      "scale_source": "shipped_pair",
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.0019450187683105469,
+      "records": 100,
+      "logrows": 12,
+      "num_rows": 342,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.5482312529999831,
+      "first_prove_s": 1.1355050359999836,
+      "raw": {
+        "witness_s": [
+          0.007523437000031663,
+          0.009239771000011388,
+          0.006268797000018367,
+          0.011266519999992397,
+          0.007857528999977603
+        ],
+        "prove_s": [
+          1.2237932760000376,
+          1.0877918520000094,
+          1.0626657800000316,
+          1.046640377000017,
+          1.0673701709999932
+        ],
+        "verify_s": [
+          0.02257155399996691,
+          0.008916469999974197,
+          0.00828398499999139,
+          0.008066091999978653,
+          0.008114994999971259
+        ]
+      },
+      "proof_json_bytes": 26889,
+      "proof_bytes": 4768,
+      "pk_bytes": 30680931,
+      "vk_bytes": 9543,
+      "srs_bytes": 524548,
+      "compiled_bytes": 5452,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "model_size",
+      "variant": "nn_8",
+      "hidden_layers": "8",
+      "n_params": 449,
+      "input_scale": 4,
+      "param_scale": 20,
+      "scale_source": "shipped_pair",
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.03131222724914551,
+      "records": 100,
+      "logrows": 13,
+      "num_rows": 787,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.7540920229999983,
+      "first_prove_s": 1.1621673209999699,
+      "raw": {
+        "witness_s": [
+          0.010053117000040857,
+          0.022269082999969214,
+          0.2978042670000036,
+          0.010127107000016622,
+          0.009269276999987142
+        ],
+        "prove_s": [
+          1.2477450590000103,
+          1.1783379789999913,
+          1.2027938530000029,
+          1.146592078000026,
+          1.206136640000011
+        ],
+        "verify_s": [
+          0.010807333000002473,
+          0.01064130899999327,
+          0.011160711000002266,
+          0.024539343000014924,
+          0.03443782699997655
+        ]
+      },
+      "proof_json_bytes": 20954,
+      "proof_bytes": 3712,
+      "pk_bytes": 58738443,
+      "vk_bytes": 17671,
+      "srs_bytes": 1048836,
+      "compiled_bytes": 18850,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "model_size",
+      "variant": "nn_16",
+      "hidden_layers": "16",
+      "n_params": 897,
+      "input_scale": 4,
+      "param_scale": 20,
+      "scale_source": "shipped_pair",
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.016170084476470947,
+      "records": 100,
+      "logrows": 14,
+      "num_rows": 1259,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 1.7060999509999988,
+      "first_prove_s": 2.343720354000027,
+      "raw": {
+        "witness_s": [
+          0.01827010499999915,
+          0.01818527500000755,
+          0.6465403099999776,
+          0.017825886000025548,
+          0.01764574599997104
+        ],
+        "prove_s": [
+          2.3898770679999757,
+          2.3712916970000038,
+          2.543057375999979,
+          2.3891268810000383,
+          2.4389414369999827
+        ],
+        "verify_s": [
+          0.026413263999984338,
+          0.017751465000003464,
+          0.019603604999986146,
+          0.01875943999999663,
+          0.018478469000001496
+        ]
+      },
+      "proof_json_bytes": 19316,
+      "proof_bytes": 3424,
+      "pk_bytes": 117475083,
+      "vk_bytes": 34055,
+      "srs_bytes": 2097412,
+      "compiled_bytes": 33186,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "model_size",
+      "variant": "nn_32",
+      "hidden_layers": "32",
+      "n_params": 1793,
+      "input_scale": 4,
+      "param_scale": 20,
+      "scale_source": "shipped_pair",
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.021193742752075195,
+      "records": 100,
+      "logrows": 15,
+      "num_rows": 2203,
+      "srs_source": "ezkl_public_srs",
+      "setup_s": 2.322463937000009,
+      "first_prove_s": 2.941739011999971,
+      "raw": {
+        "witness_s": [
+          0.05310116700002254,
+          0.03905765799999017,
+          0.5845852429999923,
+          0.020044046999998955,
+          0.018861633000028633
+        ],
+        "prove_s": [
+          2.6744149849999985,
+          2.6496498760000122,
+          2.462154214999998,
+          2.458466692999991,
+          2.4135777369999687
+        ],
+        "verify_s": [
+          0.018412530999967203,
+          0.019047940999996626,
+          0.018191722999972626,
+          0.01798768799994832,
+          0.017940066999983628
+        ]
+      },
+      "proof_json_bytes": 17296,
+      "proof_bytes": 3072,
+      "pk_bytes": 138479371,
+      "vk_bytes": 66823,
+      "srs_bytes": 4194564,
+      "compiled_bytes": 61858,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "model_size",
+      "variant": "nn_64",
+      "hidden_layers": "64",
+      "n_params": 3585,
+      "input_scale": 4,
+      "param_scale": 20,
+      "scale_source": "shipped_pair",
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.052698373794555664,
+      "records": 100,
+      "logrows": 15,
+      "num_rows": 4091,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 2.52672065400003,
+      "first_prove_s": 2.8528334980000523,
+      "raw": {
+        "witness_s": [
+          0.02417671800003518,
+          0.25906702800000403,
+          0.03437671200003933,
+          0.03893749399998114,
+          0.02742421799996464
+        ],
+        "prove_s": [
+          3.1492409520000137,
+          2.7198169290000465,
+          2.7994358750000288,
+          2.7145159769999623,
+          2.6465042540000354
+        ],
+        "verify_s": [
+          0.019857973000000584,
+          0.02224842299995089,
+          0.024128437000001668,
+          0.020916494999994484,
+          0.025004792999993697
+        ]
+      },
+      "proof_json_bytes": 17387,
+      "proof_bytes": 3072,
+      "pk_bytes": 138479371,
+      "vk_bytes": 66823,
+      "srs_bytes": 4194564,
+      "compiled_bytes": 119202,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "model_size",
+      "variant": "nn_8_4",
+      "hidden_layers": "8-4",
+      "n_params": 481,
+      "input_scale": 4,
+      "param_scale": 20,
+      "scale_source": "shipped_pair",
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.026926040649414062,
+      "records": 100,
+      "logrows": 13,
+      "num_rows": 927,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.8854568329999779,
+      "first_prove_s": 1.5876542680000512,
+      "raw": {
+        "witness_s": [
+          0.022538360999988072,
+          0.246027196,
+          0.018572361999986242,
+          0.030316695999999865,
+          0.01662634399997387
+        ],
+        "prove_s": [
+          1.3568505330000562,
+          1.328902965999987,
+          1.3362036379999154,
+          1.3430975420000095,
+          1.4599803890000658
+        ],
+        "verify_s": [
+          0.015207250999992539,
+          0.014688099999943915,
+          0.01450449200001458,
+          0.01058173599994916,
+          0.012470646999986457
+        ]
+      },
+      "proof_json_bytes": 20919,
+      "proof_bytes": 3712,
+      "pk_bytes": 58738443,
+      "vk_bytes": 17671,
+      "srs_bytes": 1048836,
+      "compiled_bytes": 20664,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "model_size",
+      "variant": "nn_32_16",
+      "hidden_layers": "32-16",
+      "n_params": 2305,
+      "input_scale": 4,
+      "param_scale": 20,
+      "scale_source": "shipped_pair",
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.07492923736572266,
+      "records": 100,
+      "logrows": 15,
+      "num_rows": 2955,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 2.3305635310000525,
+      "first_prove_s": 2.819956181000066,
+      "raw": {
+        "witness_s": [
+          0.030025996999938798,
+          0.027909154999974817,
+          0.37650906300007136,
+          0.029696633999947153,
+          0.02587182299998858
+        ],
+        "prove_s": [
+          2.857904174000055,
+          2.9255799410000236,
+          2.7795303320000357,
+          2.7966383860000406,
+          2.7759815030000254
+        ],
+        "verify_s": [
+          0.02266702399992937,
+          0.023202617000038117,
+          0.020850519999953576,
+          0.022342470000012327,
+          0.025472347999993872
+        ]
+      },
+      "proof_json_bytes": 17362,
+      "proof_bytes": 3072,
+      "pk_bytes": 138479371,
+      "vk_bytes": 66823,
+      "srs_bytes": 4194564,
+      "compiled_bytes": 79032,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "precision",
+      "variant": "logreg_i3_p8",
+      "hidden_layers": "none",
+      "n_params": 55,
+      "input_scale": 3,
+      "param_scale": 8,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 34,
+      "max_abs_score_error": 1.474499225616455,
+      "records": 100,
+      "logrows": 12,
+      "num_rows": 342,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.5557180179999932,
+      "first_prove_s": 1.1582638109999834,
+      "raw": {
+        "witness_s": [
+          0.006023123999966629,
+          0.008912505000012061,
+          0.5812226730000702,
+          0.006278517000055217,
+          0.006158651000077953
+        ],
+        "prove_s": [
+          1.30309497799999,
+          1.1440018549999422,
+          1.1409752040000285,
+          1.172801550000031,
+          1.1448592650000364
+        ],
+        "verify_s": [
+          0.009154823000017132,
+          0.011330956999927366,
+          0.010356695000041327,
+          0.008654477999925803,
+          0.009335124000017458
+        ]
+      },
+      "proof_json_bytes": 26894,
+      "proof_bytes": 4768,
+      "pk_bytes": 30680931,
+      "vk_bytes": 9543,
+      "srs_bytes": 524548,
+      "compiled_bytes": 5452,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "precision",
+      "variant": "logreg_i3_p12",
+      "hidden_layers": "none",
+      "n_params": 55,
+      "input_scale": 3,
+      "param_scale": 12,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 32,
+      "max_abs_score_error": 1.359020709991455,
+      "records": 100,
+      "logrows": 12,
+      "num_rows": 342,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.6549127639999597,
+      "first_prove_s": 1.1895837890000394,
+      "raw": {
+        "witness_s": [
+          0.007884633000003305,
+          0.010462975999985247,
+          0.41531456899997465,
+          0.005801565999945524,
+          0.005577531999961138
+        ],
+        "prove_s": [
+          1.1577693969999245,
+          1.165598214000056,
+          1.1981212660000438,
+          1.2360452770000165,
+          1.3266247109999085
+        ],
+        "verify_s": [
+          0.009660147999966284,
+          0.00953107399993769,
+          0.02317047399992589,
+          0.01565083200000572,
+          0.016526075999991008
+        ]
+      },
+      "proof_json_bytes": 26878,
+      "proof_bytes": 4768,
+      "pk_bytes": 30680931,
+      "vk_bytes": 9543,
+      "srs_bytes": 524548,
+      "compiled_bytes": 5452,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "precision",
+      "variant": "logreg_i3_p16",
+      "hidden_layers": "none",
+      "n_params": 55,
+      "input_scale": 3,
+      "param_scale": 16,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 5,
+      "max_abs_score_error": 0.07248258590698242,
+      "records": 100,
+      "logrows": 12,
+      "num_rows": 342,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.6319712830000981,
+      "first_prove_s": 1.2450055529999418,
+      "raw": {
+        "witness_s": [
+          0.005718668999975307,
+          0.005507170000100814,
+          0.4038411220000171,
+          0.006451202999983252,
+          0.005410496999957104
+        ],
+        "prove_s": [
+          1.2769476769999528,
+          1.1922434159999966,
+          1.2728797279999071,
+          1.3240545740000016,
+          1.2398448280000594
+        ],
+        "verify_s": [
+          0.009248430999946322,
+          0.00918049200004134,
+          0.007639549000032275,
+          0.00858486599997832,
+          0.007503282000016043
+        ]
+      },
+      "proof_json_bytes": 26935,
+      "proof_bytes": 4768,
+      "pk_bytes": 30680931,
+      "vk_bytes": 9543,
+      "srs_bytes": 524548,
+      "compiled_bytes": 5452,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "precision",
+      "variant": "logreg_i3_p20",
+      "hidden_layers": "none",
+      "n_params": 55,
+      "input_scale": 3,
+      "param_scale": 20,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.0019450187683105469,
+      "records": 100,
+      "logrows": 12,
+      "num_rows": 342,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.5968423250000114,
+      "first_prove_s": 1.704618388999961,
+      "raw": {
+        "witness_s": [
+          0.007079029999999875,
+          0.005517819000033342,
+          0.39067393499999525,
+          0.007969412999955239,
+          0.006271674000004168
+        ],
+        "prove_s": [
+          1.2321005410000225,
+          1.3370274440000003,
+          1.2308485840000003,
+          1.269011416000012,
+          1.2414258669999754
+        ],
+        "verify_s": [
+          0.009892337999986012,
+          0.009554739999998674,
+          0.009544300000015937,
+          0.008827545000031023,
+          0.009565719999955036
+        ]
+      },
+      "proof_json_bytes": 26928,
+      "proof_bytes": 4768,
+      "pk_bytes": 30680931,
+      "vk_bytes": 9543,
+      "srs_bytes": 524548,
+      "compiled_bytes": 5452,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "precision",
+      "variant": "logreg_i4_p8",
+      "hidden_layers": "none",
+      "n_params": 55,
+      "input_scale": 4,
+      "param_scale": 8,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 34,
+      "max_abs_score_error": 1.474499225616455,
+      "records": 100,
+      "logrows": 12,
+      "num_rows": 342,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.5894761429999562,
+      "first_prove_s": 1.1672500969999646,
+      "raw": {
+        "witness_s": [
+          0.006644438000080299,
+          0.006911522999985209,
+          0.3576740419999851,
+          0.02327336899998045,
+          0.010314885999946455
+        ],
+        "prove_s": [
+          1.3049203780000198,
+          1.889480198000001,
+          1.279586524000024,
+          1.3014411020000125,
+          1.3204066189999821
+        ],
+        "verify_s": [
+          0.019328433000055156,
+          0.022717467999996188,
+          0.022044256000071982,
+          0.009577472000046328,
+          0.012544339999976728
+        ]
+      },
+      "proof_json_bytes": 26952,
+      "proof_bytes": 4768,
+      "pk_bytes": 30680931,
+      "vk_bytes": 9543,
+      "srs_bytes": 524548,
+      "compiled_bytes": 5452,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "precision",
+      "variant": "logreg_i4_p12",
+      "hidden_layers": "none",
+      "n_params": 55,
+      "input_scale": 4,
+      "param_scale": 12,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 32,
+      "max_abs_score_error": 1.359020709991455,
+      "records": 100,
+      "logrows": 12,
+      "num_rows": 342,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.644023543000003,
+      "first_prove_s": 1.2878611249999494,
+      "raw": {
+        "witness_s": [
+          0.007125717999997505,
+          0.006486821000066811,
+          0.40136181600007603,
+          0.01992007100000137,
+          0.01894556900003863
+        ],
+        "prove_s": [
+          1.376970320000055,
+          1.2828180620000467,
+          1.446879555999999,
+          1.3320752039999206,
+          1.3868861020000622
+        ],
+        "verify_s": [
+          0.014331196999933127,
+          0.011047420000068087,
+          0.009579085000041232,
+          0.010516567000081523,
+          0.00918185499995161
+        ]
+      },
+      "proof_json_bytes": 26826,
+      "proof_bytes": 4768,
+      "pk_bytes": 30680931,
+      "vk_bytes": 9543,
+      "srs_bytes": 524548,
+      "compiled_bytes": 5452,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "precision",
+      "variant": "logreg_i4_p16",
+      "hidden_layers": "none",
+      "n_params": 55,
+      "input_scale": 4,
+      "param_scale": 16,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 5,
+      "max_abs_score_error": 0.07248258590698242,
+      "records": 100,
+      "logrows": 12,
+      "num_rows": 342,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.6439618359999031,
+      "first_prove_s": 1.348371635000035,
+      "raw": {
+        "witness_s": [
+          0.006766380000044592,
+          0.006970023999997466,
+          0.4641093259999707,
+          0.008075564000023405,
+          0.005484356000010848
+        ],
+        "prove_s": [
+          1.8138653880000675,
+          1.3564620170000126,
+          1.4882246419999774,
+          1.369129619999967,
+          1.4812141260000544
+        ],
+        "verify_s": [
+          0.009934530000009545,
+          0.009590527999989718,
+          0.010076402999970924,
+          0.009523800000010851,
+          0.014563203999955476
+        ]
+      },
+      "proof_json_bytes": 26899,
+      "proof_bytes": 4768,
+      "pk_bytes": 30680931,
+      "vk_bytes": 9543,
+      "srs_bytes": 524548,
+      "compiled_bytes": 5452,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "precision",
+      "variant": "logreg_i4_p20",
+      "hidden_layers": "none",
+      "n_params": 55,
+      "input_scale": 4,
+      "param_scale": 20,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.0019450187683105469,
+      "records": 100,
+      "logrows": 12,
+      "num_rows": 342,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 1.0957678930000156,
+      "first_prove_s": 1.432984561000012,
+      "raw": {
+        "witness_s": [
+          0.007078074999981254,
+          0.00582864199998312,
+          0.12191336499995487,
+          0.019738690000053793,
+          0.016517463000013777
+        ],
+        "prove_s": [
+          1.324416587000087,
+          1.4082675939999945,
+          1.5743442330000335,
+          1.4627258919999804,
+          1.2712937080000302
+        ],
+        "verify_s": [
+          0.009704728999963663,
+          0.01105290199996034,
+          0.009540322000020751,
+          0.009182313999986036,
+          0.009051181000018005
+        ]
+      },
+      "proof_json_bytes": 26877,
+      "proof_bytes": 4768,
+      "pk_bytes": 30680931,
+      "vk_bytes": 9543,
+      "srs_bytes": 524548,
+      "compiled_bytes": 5452,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "precision",
+      "variant": "logreg_i6_p8",
+      "hidden_layers": "none",
+      "n_params": 55,
+      "input_scale": 6,
+      "param_scale": 8,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 34,
+      "max_abs_score_error": 1.474499225616455,
+      "records": 100,
+      "logrows": 12,
+      "num_rows": 342,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.5867221319999771,
+      "first_prove_s": 1.130369152999947,
+      "raw": {
+        "witness_s": [
+          0.0075442820000262145,
+          0.0059438839999756965,
+          0.04178373599995666,
+          0.008226103999959378,
+          0.006919651000089289
+        ],
+        "prove_s": [
+          1.6432904789999156,
+          1.3171007539999664,
+          1.435005728999954,
+          1.3664220190000833,
+          1.3039695940000229
+        ],
+        "verify_s": [
+          0.016465684000081637,
+          0.01376886600007765,
+          0.011949856999990516,
+          0.01016043399999944,
+          0.010679843999923833
+        ]
+      },
+      "proof_json_bytes": 26877,
+      "proof_bytes": 4768,
+      "pk_bytes": 30680931,
+      "vk_bytes": 9543,
+      "srs_bytes": 524548,
+      "compiled_bytes": 5452,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "precision",
+      "variant": "logreg_i6_p12",
+      "hidden_layers": "none",
+      "n_params": 55,
+      "input_scale": 6,
+      "param_scale": 12,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 32,
+      "max_abs_score_error": 1.359020709991455,
+      "records": 100,
+      "logrows": 12,
+      "num_rows": 342,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.665808544000015,
+      "first_prove_s": 1.406566612000006,
+      "raw": {
+        "witness_s": [
+          0.008850854999991498,
+          0.007414472000050409,
+          0.40805465300002197,
+          0.005932813000072201,
+          0.005287411000040265
+        ],
+        "prove_s": [
+          1.3814031680000198,
+          1.235557104999998,
+          1.2675105710000025,
+          1.3453222009999308,
+          1.262875474999987
+        ],
+        "verify_s": [
+          0.010419603000059396,
+          0.016890129999978853,
+          0.012182284000004984,
+          0.011990274000027057,
+          0.010933681999972578
+        ]
+      },
+      "proof_json_bytes": 26906,
+      "proof_bytes": 4768,
+      "pk_bytes": 30680931,
+      "vk_bytes": 9543,
+      "srs_bytes": 524548,
+      "compiled_bytes": 5452,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "precision",
+      "variant": "logreg_i6_p16",
+      "hidden_layers": "none",
+      "n_params": 55,
+      "input_scale": 6,
+      "param_scale": 16,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 5,
+      "max_abs_score_error": 0.07248258590698242,
+      "records": 100,
+      "logrows": 12,
+      "num_rows": 342,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.7412844110000378,
+      "first_prove_s": 1.2896453200000906,
+      "raw": {
+        "witness_s": [
+          0.0073341879999588855,
+          0.010232293000058235,
+          0.33265493199996854,
+          0.007066252999948119,
+          0.009554859999980181
+        ],
+        "prove_s": [
+          1.3973912129999917,
+          1.273176770999953,
+          1.4358993279998913,
+          1.2107719770000358,
+          1.2662207600000102
+        ],
+        "verify_s": [
+          0.015691043999936483,
+          0.010145286000010856,
+          0.014131904000009854,
+          0.011536732000081429,
+          0.009207611999954679
+        ]
+      },
+      "proof_json_bytes": 26866,
+      "proof_bytes": 4768,
+      "pk_bytes": 30680931,
+      "vk_bytes": 9543,
+      "srs_bytes": 524548,
+      "compiled_bytes": 5452,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "precision",
+      "variant": "logreg_i6_p20",
+      "hidden_layers": "none",
+      "n_params": 55,
+      "input_scale": 6,
+      "param_scale": 20,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.0019450187683105469,
+      "records": 100,
+      "logrows": 12,
+      "num_rows": 342,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.6794714569999769,
+      "first_prove_s": 1.2970759139999473,
+      "raw": {
+        "witness_s": [
+          0.010759677000010015,
+          0.007384614999978112,
+          0.44587489499997446,
+          0.006011522999983754,
+          0.009771155999942494
+        ],
+        "prove_s": [
+          1.3175750560000097,
+          1.336700536999956,
+          1.243668437999986,
+          1.280400787000076,
+          1.3059233230000018
+        ],
+        "verify_s": [
+          0.01307313699999213,
+          0.010857555000029606,
+          0.010108084000080453,
+          0.011552522999977555,
+          0.011828342999933739
+        ]
+      },
+      "proof_json_bytes": 26937,
+      "proof_bytes": 4768,
+      "pk_bytes": 30680931,
+      "vk_bytes": 9543,
+      "srs_bytes": 524548,
+      "compiled_bytes": 5452,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "precision",
+      "variant": "logreg_i8_p8",
+      "hidden_layers": "none",
+      "n_params": 55,
+      "input_scale": 8,
+      "param_scale": 8,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 34,
+      "max_abs_score_error": 1.474499225616455,
+      "records": 100,
+      "logrows": 12,
+      "num_rows": 342,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.613896534000105,
+      "first_prove_s": 1.2894551040000124,
+      "raw": {
+        "witness_s": [
+          0.010825664999970286,
+          0.006834847999925842,
+          0.40783501999999316,
+          0.007459107999920889,
+          0.007502632000068843
+        ],
+        "prove_s": [
+          1.293928087999916,
+          1.2502796449999778,
+          1.2451178860000027,
+          1.246110665999936,
+          1.2373788599999216
+        ],
+        "verify_s": [
+          0.010001558999988447,
+          0.012702264000040486,
+          0.014190155999926901,
+          0.010187416000007943,
+          0.009691232000022865
+        ]
+      },
+      "proof_json_bytes": 26900,
+      "proof_bytes": 4768,
+      "pk_bytes": 30680931,
+      "vk_bytes": 9543,
+      "srs_bytes": 524548,
+      "compiled_bytes": 5452,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "precision",
+      "variant": "logreg_i8_p12",
+      "hidden_layers": "none",
+      "n_params": 55,
+      "input_scale": 8,
+      "param_scale": 12,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 32,
+      "max_abs_score_error": 1.359020709991455,
+      "records": 100,
+      "logrows": 12,
+      "num_rows": 342,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.6292603890000237,
+      "first_prove_s": 1.2301426489999585,
+      "raw": {
+        "witness_s": [
+          0.01138615300010315,
+          0.007116268999993736,
+          0.4303074489999972,
+          0.009013949000063803,
+          0.005796920999955546
+        ],
+        "prove_s": [
+          1.3069148999999243,
+          1.4242925400000104,
+          1.4263743650000151,
+          1.4835687250000547,
+          1.4775063929999988
+        ],
+        "verify_s": [
+          0.009803096999917216,
+          0.009849577000068166,
+          0.010930205000022397,
+          0.010035555000058594,
+          0.009051041000020632
+        ]
+      },
+      "proof_json_bytes": 26969,
+      "proof_bytes": 4768,
+      "pk_bytes": 30680931,
+      "vk_bytes": 9543,
+      "srs_bytes": 524548,
+      "compiled_bytes": 5452,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "precision",
+      "variant": "logreg_i8_p16",
+      "hidden_layers": "none",
+      "n_params": 55,
+      "input_scale": 8,
+      "param_scale": 16,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 5,
+      "max_abs_score_error": 0.07248258590698242,
+      "records": 100,
+      "logrows": 12,
+      "num_rows": 342,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.6824000899999874,
+      "first_prove_s": 1.3205194199999823,
+      "raw": {
+        "witness_s": [
+          0.008354241000006368,
+          0.00673791099995924,
+          0.3707352249999758,
+          0.012842683999906512,
+          0.023828317000038624
+        ],
+        "prove_s": [
+          1.272841244999995,
+          1.276776876000099,
+          1.2694220280000081,
+          1.3086125359999414,
+          1.6121235460000207
+        ],
+        "verify_s": [
+          0.007889476000059403,
+          0.008404015999985859,
+          0.00770203499996569,
+          0.008769458999950075,
+          0.0075667060000341735
+        ]
+      },
+      "proof_json_bytes": 26878,
+      "proof_bytes": 4768,
+      "pk_bytes": 30680931,
+      "vk_bytes": 9543,
+      "srs_bytes": 524548,
+      "compiled_bytes": 5452,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "precision",
+      "variant": "logreg_i8_p20",
+      "hidden_layers": "none",
+      "n_params": 55,
+      "input_scale": 8,
+      "param_scale": 20,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.0019450187683105469,
+      "records": 100,
+      "logrows": 12,
+      "num_rows": 342,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.603154962000076,
+      "first_prove_s": 1.1208556820000695,
+      "raw": {
+        "witness_s": [
+          0.009781545999999253,
+          0.006108851000021787,
+          0.4399665889999369,
+          0.008259218000034707,
+          0.012945863000027202
+        ],
+        "prove_s": [
+          1.163056030000007,
+          1.23653497600003,
+          1.2149141350000718,
+          1.2233388309999782,
+          1.3189846880000005
+        ],
+        "verify_s": [
+          0.010725462000095831,
+          0.008217687999945156,
+          0.008002304000001459,
+          0.00818025499995656,
+          0.007608275000052345
+        ]
+      },
+      "proof_json_bytes": 26920,
+      "proof_bytes": 4768,
+      "pk_bytes": 30680931,
+      "vk_bytes": 9543,
+      "srs_bytes": 524548,
+      "compiled_bytes": 5452,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "precision",
+      "variant": "logreg_i10_p8",
+      "hidden_layers": "none",
+      "n_params": 55,
+      "input_scale": 10,
+      "param_scale": 8,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 34,
+      "max_abs_score_error": 1.473522663116455,
+      "records": 100,
+      "logrows": 12,
+      "num_rows": 342,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.5999615189999759,
+      "first_prove_s": 1.1305020380000315,
+      "raw": {
+        "witness_s": [
+          0.019409386000006634,
+          0.006383959999993749,
+          0.5542395070000339,
+          0.008177740999940397,
+          0.007340400000089176
+        ],
+        "prove_s": [
+          1.3448725169999989,
+          1.2966135240000085,
+          1.3199455760000092,
+          1.4180459049999854,
+          1.3341707299999825
+        ],
+        "verify_s": [
+          0.010728497000059178,
+          0.014171950999980254,
+          0.010820435000027828,
+          0.010262200999932247,
+          0.012688928999978089
+        ]
+      },
+      "proof_json_bytes": 26909,
+      "proof_bytes": 4768,
+      "pk_bytes": 30680931,
+      "vk_bytes": 9543,
+      "srs_bytes": 524548,
+      "compiled_bytes": 5452,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "precision",
+      "variant": "logreg_i10_p12",
+      "hidden_layers": "none",
+      "n_params": 55,
+      "input_scale": 10,
+      "param_scale": 12,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 32,
+      "max_abs_score_error": 1.359020709991455,
+      "records": 100,
+      "logrows": 12,
+      "num_rows": 342,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.6003232140000136,
+      "first_prove_s": 1.3071197949999487,
+      "raw": {
+        "witness_s": [
+          0.007557808000001387,
+          0.009697855000013078,
+          0.4274058270000296,
+          0.008291398999972444,
+          0.008038262000013674
+        ],
+        "prove_s": [
+          1.3034767870000223,
+          1.2933025050000424,
+          1.3442411920000268,
+          1.287794229000042,
+          1.2897799290000194
+        ],
+        "verify_s": [
+          0.010929153000006409,
+          0.013249255999994602,
+          0.01290042599998742,
+          0.009344435999992129,
+          0.010554051999974945
+        ]
+      },
+      "proof_json_bytes": 26857,
+      "proof_bytes": 4768,
+      "pk_bytes": 30680931,
+      "vk_bytes": 9543,
+      "srs_bytes": 524548,
+      "compiled_bytes": 5452,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "precision",
+      "variant": "logreg_i10_p16",
+      "hidden_layers": "none",
+      "n_params": 55,
+      "input_scale": 10,
+      "param_scale": 16,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 5,
+      "max_abs_score_error": 0.07248258590698242,
+      "records": 100,
+      "logrows": 12,
+      "num_rows": 342,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.6291616390000172,
+      "first_prove_s": 1.2333194809999668,
+      "raw": {
+        "witness_s": [
+          0.007627782999975352,
+          0.47182025400002203,
+          0.005799666999905639,
+          0.009654522000005272,
+          0.005610472000057598
+        ],
+        "prove_s": [
+          1.2977185400000053,
+          1.3042971240000725,
+          1.411696791000054,
+          1.291985091000015,
+          1.2623965940000517
+        ],
+        "verify_s": [
+          0.009718946000020878,
+          0.01502763700000287,
+          0.010450142000081541,
+          0.00991759800001546,
+          0.010697016999984044
+        ]
+      },
+      "proof_json_bytes": 26835,
+      "proof_bytes": 4768,
+      "pk_bytes": 30680931,
+      "vk_bytes": 9543,
+      "srs_bytes": 524548,
+      "compiled_bytes": 5452,
+      "status": "ok"
+    },
+    {
+      "domain": "financial",
+      "axis": "precision",
+      "variant": "logreg_i10_p20",
+      "hidden_layers": "none",
+      "n_params": 55,
+      "input_scale": 10,
+      "param_scale": 20,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.0019450187683105469,
+      "records": 100,
+      "logrows": 12,
+      "num_rows": 342,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.6635128079999504,
+      "first_prove_s": 1.3729887009999402,
+      "raw": {
+        "witness_s": [
+          0.007752842999934728,
+          0.010937369999965085,
+          0.025394880000021658,
+          0.00958263299992268,
+          0.009184588000039184
+        ],
+        "prove_s": [
+          1.3628370039999709,
+          1.434069918000091,
+          1.3414879650000557,
+          1.3506150930001013,
+          1.2652893480000102
+        ],
+        "verify_s": [
+          0.009930642999961492,
+          0.015708246999906805,
+          0.014156942999989042,
+          0.01935691600010614,
+          0.013714951999986624
+        ]
+      },
+      "proof_json_bytes": 26883,
+      "proof_bytes": 4768,
+      "pk_bytes": 30680931,
+      "vk_bytes": 9543,
+      "srs_bytes": 524548,
+      "compiled_bytes": 5452,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "model_size",
+      "variant": "logreg",
+      "hidden_layers": "none",
+      "n_params": 9,
+      "input_scale": 9,
+      "param_scale": 16,
+      "scale_source": "shipped_pair",
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.0013628005981445312,
+      "records": 100,
+      "logrows": 10,
+      "num_rows": 89,
+      "srs_source": "ezkl_public_srs",
+      "setup_s": 0.6610085410000011,
+      "first_prove_s": 2.5580829040000026,
+      "raw": {
+        "witness_s": [
+          0.01519818499991743,
+          0.014003127000023596,
+          0.016279015000009167,
+          0.05087177799998699,
+          0.020027095000045847
+        ],
+        "prove_s": [
+          2.724560763999989,
+          2.553256420000025,
+          3.124707195000042,
+          2.6158279439999887,
+          2.7376216989999875
+        ],
+        "verify_s": [
+          0.02197538199993687,
+          0.019522133999998914,
+          0.020015532000002167,
+          0.020051842000043507,
+          0.024210491999951955
+        ]
+      },
+      "proof_json_bytes": 62142,
+      "proof_bytes": 11136,
+      "pk_bytes": 39916419,
+      "vk_bytes": 4167,
+      "srs_bytes": 131332,
+      "compiled_bytes": 2508,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "model_size",
+      "variant": "nn_8",
+      "hidden_layers": "8",
+      "n_params": 81,
+      "input_scale": 9,
+      "param_scale": 16,
+      "scale_source": "shipped_pair",
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.003614187240600586,
+      "records": 100,
+      "logrows": 12,
+      "num_rows": 373,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.5967093940000723,
+      "first_prove_s": 1.195433922999996,
+      "raw": {
+        "witness_s": [
+          0.010807859999999891,
+          0.00851774500006286,
+          0.012653419999992366,
+          0.413416907999931,
+          0.009680241000069145
+        ],
+        "prove_s": [
+          1.2397962090000192,
+          1.2225242840000874,
+          1.3445581419999826,
+          1.3423365579999427,
+          1.348623421999946
+        ],
+        "verify_s": [
+          0.012101419000032365,
+          0.010317447000034008,
+          0.008712519999903634,
+          0.011333630999956767,
+          0.009142887999928462
+        ]
+      },
+      "proof_json_bytes": 26923,
+      "proof_bytes": 4768,
+      "pk_bytes": 30680931,
+      "vk_bytes": 9543,
+      "srs_bytes": 524548,
+      "compiled_bytes": 5602,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "model_size",
+      "variant": "nn_16",
+      "hidden_layers": "16",
+      "n_params": 161,
+      "input_scale": 9,
+      "param_scale": 16,
+      "scale_source": "shipped_pair",
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.012503266334533691,
+      "records": 100,
+      "logrows": 13,
+      "num_rows": 661,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.9809799949999842,
+      "first_prove_s": 1.5248343550000527,
+      "raw": {
+        "witness_s": [
+          0.02035667799998464,
+          0.01450670499991702,
+          0.012311191999970106,
+          0.037366960000099425,
+          0.013787372000024334
+        ],
+        "prove_s": [
+          1.7642928820000634,
+          1.5756029950000539,
+          1.4430493909999313,
+          1.2309805310000002,
+          1.3493771019999485
+        ],
+        "verify_s": [
+          0.012553337999975156,
+          0.011367197000026863,
+          0.010886971999980233,
+          0.009010923000005278,
+          0.011722008999981881
+        ]
+      },
+      "proof_json_bytes": 20962,
+      "proof_bytes": 3712,
+      "pk_bytes": 58738443,
+      "vk_bytes": 17671,
+      "srs_bytes": 1048836,
+      "compiled_bytes": 8162,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "model_size",
+      "variant": "nn_32",
+      "hidden_layers": "32",
+      "n_params": 321,
+      "input_scale": 9,
+      "param_scale": 16,
+      "scale_source": "shipped_pair",
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.01987367868423462,
+      "records": 100,
+      "logrows": 14,
+      "num_rows": 1237,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 1.4845983459999843,
+      "first_prove_s": 1.9060745970000426,
+      "raw": {
+        "witness_s": [
+          0.0202565259999119,
+          0.7551800109999931,
+          0.028569106000077227,
+          0.03005283100003453,
+          0.02250707500002136
+        ],
+        "prove_s": [
+          2.011766398000077,
+          1.9519938180000054,
+          2.0000368550000758,
+          1.930751946999976,
+          2.0580169759999762
+        ],
+        "verify_s": [
+          0.02575334899995596,
+          0.027753175999919222,
+          0.030263184999967052,
+          0.024058539999941786,
+          0.019963932999985445
+        ]
+      },
+      "proof_json_bytes": 19236,
+      "proof_bytes": 3424,
+      "pk_bytes": 117475083,
+      "vk_bytes": 34055,
+      "srs_bytes": 2097412,
+      "compiled_bytes": 13282,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "model_size",
+      "variant": "nn_64",
+      "hidden_layers": "64",
+      "n_params": 641,
+      "input_scale": 9,
+      "param_scale": 16,
+      "scale_source": "shipped_pair",
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.017151355743408203,
+      "records": 100,
+      "logrows": 15,
+      "num_rows": 2389,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 3.084358158999976,
+      "first_prove_s": 2.4537871080000286,
+      "raw": {
+        "witness_s": [
+          0.017986700000051314,
+          0.01894848900008128,
+          0.01845886800003882,
+          0.8189730139999938,
+          0.024513303999924574
+        ],
+        "prove_s": [
+          2.4697234699999626,
+          2.449191060999965,
+          2.51667455900008,
+          3.4679647020000175,
+          2.457988359999945
+        ],
+        "verify_s": [
+          0.021180610999977034,
+          0.021415075999925648,
+          0.021532938999939688,
+          0.020763198000054217,
+          0.019690480000008392
+        ]
+      },
+      "proof_json_bytes": 17370,
+      "proof_bytes": 3072,
+      "pk_bytes": 138479371,
+      "vk_bytes": 66823,
+      "srs_bytes": 4194564,
+      "compiled_bytes": 23522,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "model_size",
+      "variant": "nn_8_4",
+      "hidden_layers": "8-4",
+      "n_params": 113,
+      "input_scale": 9,
+      "param_scale": 16,
+      "scale_source": "shipped_pair",
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.02254962921142578,
+      "records": 100,
+      "logrows": 13,
+      "num_rows": 513,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.7724717950000013,
+      "first_prove_s": 1.3991503999999395,
+      "raw": {
+        "witness_s": [
+          0.019585420999987946,
+          0.014948073000027762,
+          0.014747962999990705,
+          0.03613731899997674,
+          0.015803717000039796
+        ],
+        "prove_s": [
+          1.735934418999932,
+          1.402014018999921,
+          1.1711027869999953,
+          1.7706764380000095,
+          1.4201450180000847
+        ],
+        "verify_s": [
+          0.030944174999945062,
+          0.01854742900002293,
+          0.017772275999959675,
+          0.014718635999997787,
+          0.011989481999989948
+        ]
+      },
+      "proof_json_bytes": 20967,
+      "proof_bytes": 3712,
+      "pk_bytes": 58738443,
+      "vk_bytes": 17671,
+      "srs_bytes": 1048836,
+      "compiled_bytes": 7416,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "model_size",
+      "variant": "nn_32_16",
+      "hidden_layers": "32-16",
+      "n_params": 833,
+      "input_scale": 10,
+      "param_scale": 15,
+      "scale_source": "searched",
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.06407582759857178,
+      "records": 100,
+      "logrows": 14,
+      "num_rows": 1989,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 1.8412976160000198,
+      "first_prove_s": 2.92598578500008,
+      "raw": {
+        "witness_s": [
+          0.025901878000013312,
+          0.02491663700004665,
+          0.022452856999962023,
+          0.07159367600002042,
+          0.04435811400003331
+        ],
+        "prove_s": [
+          2.411772498000005,
+          2.4224336480000375,
+          2.5960120130000632,
+          2.535870799999998,
+          2.3914845719999676
+        ],
+        "verify_s": [
+          0.02164720700000089,
+          0.026470668999991176,
+          0.021377635000021655,
+          0.02165826800001014,
+          0.02028211399999691
+        ]
+      },
+      "proof_json_bytes": 19290,
+      "proof_bytes": 3424,
+      "pk_bytes": 117475083,
+      "vk_bytes": 34055,
+      "srs_bytes": 2097412,
+      "compiled_bytes": 30456,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "precision",
+      "variant": "logreg_i3_p8",
+      "hidden_layers": "none",
+      "n_params": 9,
+      "input_scale": 3,
+      "param_scale": 8,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 41,
+      "max_abs_score_error": 1.351811408996582,
+      "records": 100,
+      "logrows": 10,
+      "num_rows": 89,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.6055154580000135,
+      "first_prove_s": 2.195630207000022,
+      "raw": {
+        "witness_s": [
+          0.016948361999993722,
+          0.02189858400004141,
+          0.014374753999959466,
+          0.3972950930000252,
+          0.025552493999953185
+        ],
+        "prove_s": [
+          2.275141801000018,
+          2.1767423810000537,
+          2.27192099399997,
+          2.4342351330000156,
+          2.3558979690000115
+        ],
+        "verify_s": [
+          0.02249850400005471,
+          0.020817539999939072,
+          0.02261944399992899,
+          0.021773928000015985,
+          0.019531698000037068
+        ]
+      },
+      "proof_json_bytes": 62118,
+      "proof_bytes": 11136,
+      "pk_bytes": 39916419,
+      "vk_bytes": 4167,
+      "srs_bytes": 131332,
+      "compiled_bytes": 2508,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "precision",
+      "variant": "logreg_i3_p12",
+      "hidden_layers": "none",
+      "n_params": 9,
+      "input_scale": 3,
+      "param_scale": 12,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 7,
+      "max_abs_score_error": 0.06250286102294922,
+      "records": 100,
+      "logrows": 10,
+      "num_rows": 89,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.5370380420000629,
+      "first_prove_s": 2.1836004269999876,
+      "raw": {
+        "witness_s": [
+          0.016266607000034128,
+          0.01634804200000417,
+          0.5351883780000435,
+          0.017472287000032338,
+          0.019353480000063428
+        ],
+        "prove_s": [
+          2.1434072750000723,
+          2.1419245780000438,
+          2.1896369029999505,
+          2.089198930000066,
+          2.080492703999994
+        ],
+        "verify_s": [
+          0.020593254999994315,
+          0.019401341000047978,
+          0.0191689089999727,
+          0.0199485900000127,
+          0.01900947699994049
+        ]
+      },
+      "proof_json_bytes": 62225,
+      "proof_bytes": 11136,
+      "pk_bytes": 39916419,
+      "vk_bytes": 4167,
+      "srs_bytes": 131332,
+      "compiled_bytes": 2508,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "precision",
+      "variant": "logreg_i3_p16",
+      "hidden_layers": "none",
+      "n_params": 9,
+      "input_scale": 3,
+      "param_scale": 16,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 5,
+      "max_abs_score_error": 0.05354118347167969,
+      "records": 100,
+      "logrows": 10,
+      "num_rows": 89,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.4741210070000079,
+      "first_prove_s": 2.20487360300001,
+      "raw": {
+        "witness_s": [
+          0.01377996400003667,
+          0.012738865999949667,
+          0.5797305219999771,
+          0.016285804000062853,
+          0.019200961000024108
+        ],
+        "prove_s": [
+          2.2409596449999754,
+          2.2270754430001034,
+          2.632241817000022,
+          2.1566305000000057,
+          2.2243271429999822
+        ],
+        "verify_s": [
+          0.02324304800004029,
+          0.020937899000045945,
+          0.020179257999984657,
+          0.019958819999942534,
+          0.02047824600003878
+        ]
+      },
+      "proof_json_bytes": 61969,
+      "proof_bytes": 11136,
+      "pk_bytes": 39916419,
+      "vk_bytes": 4167,
+      "srs_bytes": 131332,
+      "compiled_bytes": 2508,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "precision",
+      "variant": "logreg_i3_p20",
+      "hidden_layers": "none",
+      "n_params": 9,
+      "input_scale": 3,
+      "param_scale": 20,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 5,
+      "max_abs_score_error": 0.05380821228027344,
+      "records": 100,
+      "logrows": 10,
+      "num_rows": 89,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.48806575300000077,
+      "first_prove_s": 2.102909572000044,
+      "raw": {
+        "witness_s": [
+          0.015248703999986901,
+          0.013998459000049479,
+          0.5662716580000051,
+          0.017189509999980146,
+          0.01247444299997369
+        ],
+        "prove_s": [
+          2.2269271420000223,
+          2.2734520609999436,
+          2.2887754769999447,
+          2.2399036090000664,
+          2.206371779000051
+        ],
+        "verify_s": [
+          0.02384201600000324,
+          0.020725726000023315,
+          0.02236887799995202,
+          0.02061680899998919,
+          0.019246525999960795
+        ]
+      },
+      "proof_json_bytes": 62405,
+      "proof_bytes": 11136,
+      "pk_bytes": 39916419,
+      "vk_bytes": 4167,
+      "srs_bytes": 131332,
+      "compiled_bytes": 2508,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "precision",
+      "variant": "logreg_i4_p8",
+      "hidden_layers": "none",
+      "n_params": 9,
+      "input_scale": 4,
+      "param_scale": 8,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 41,
+      "max_abs_score_error": 1.359623908996582,
+      "records": 100,
+      "logrows": 10,
+      "num_rows": 89,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.49774620100004086,
+      "first_prove_s": 2.2043311429999903,
+      "raw": {
+        "witness_s": [
+          0.01613745099996322,
+          0.014180112999952144,
+          0.5271541679999245,
+          0.018092304999981934,
+          0.01496479399997952
+        ],
+        "prove_s": [
+          2.4598670179999544,
+          2.1399994509999942,
+          2.452127326999971,
+          2.6479029450000553,
+          2.4753913050000165
+        ],
+        "verify_s": [
+          0.024639641000021584,
+          0.023066142000061518,
+          0.031131911999978,
+          0.022422209000069415,
+          0.023837037000021155
+        ]
+      },
+      "proof_json_bytes": 62020,
+      "proof_bytes": 11136,
+      "pk_bytes": 39916419,
+      "vk_bytes": 4167,
+      "srs_bytes": 131332,
+      "compiled_bytes": 2508,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "precision",
+      "variant": "logreg_i4_p12",
+      "hidden_layers": "none",
+      "n_params": 9,
+      "input_scale": 4,
+      "param_scale": 12,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 3,
+      "max_abs_score_error": 0.03672981262207031,
+      "records": 100,
+      "logrows": 10,
+      "num_rows": 89,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.499500714000078,
+      "first_prove_s": 2.527688057999967,
+      "raw": {
+        "witness_s": [
+          0.03241905700008374,
+          0.015392586999951163,
+          0.48030521299995144,
+          0.033949453999980506,
+          0.014373942000020179
+        ],
+        "prove_s": [
+          2.5253872180001053,
+          2.594863941999961,
+          2.5277945000000273,
+          2.5859376480000265,
+          2.6097010039999304
+        ],
+        "verify_s": [
+          0.022555831999966358,
+          0.02791540199996234,
+          0.020489859000008437,
+          0.0231810799999721,
+          0.024415004000047702
+        ]
+      },
+      "proof_json_bytes": 62082,
+      "proof_bytes": 11136,
+      "pk_bytes": 39916419,
+      "vk_bytes": 4167,
+      "srs_bytes": 131332,
+      "compiled_bytes": 2508,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "precision",
+      "variant": "logreg_i4_p16",
+      "hidden_layers": "none",
+      "n_params": 9,
+      "input_scale": 4,
+      "param_scale": 16,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 1,
+      "max_abs_score_error": 0.028801918029785156,
+      "records": 100,
+      "logrows": 10,
+      "num_rows": 89,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.5915318679999473,
+      "first_prove_s": 2.52598530399996,
+      "raw": {
+        "witness_s": [
+          0.01633860399999776,
+          0.01578631500001393,
+          0.01827646399999594,
+          0.4133436569999276,
+          0.017655304999948385
+        ],
+        "prove_s": [
+          2.579501333000053,
+          2.530629485000077,
+          2.760783329999981,
+          2.5971214700000473,
+          2.5240506690000757
+        ],
+        "verify_s": [
+          0.03331877599998734,
+          0.0223795169999903,
+          0.026037063999979182,
+          0.020574559000010595,
+          0.020564450000051693
+        ]
+      },
+      "proof_json_bytes": 62099,
+      "proof_bytes": 11136,
+      "pk_bytes": 39916419,
+      "vk_bytes": 4167,
+      "srs_bytes": 131332,
+      "compiled_bytes": 2508,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "precision",
+      "variant": "logreg_i4_p20",
+      "hidden_layers": "none",
+      "n_params": 9,
+      "input_scale": 4,
+      "param_scale": 20,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 1,
+      "max_abs_score_error": 0.0286102294921875,
+      "records": 100,
+      "logrows": 10,
+      "num_rows": 89,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.5940246320000142,
+      "first_prove_s": 2.602592882999943,
+      "raw": {
+        "witness_s": [
+          0.016218606000052205,
+          0.17018555099991772,
+          0.016767888999993374,
+          0.018373869000015475,
+          0.013843345000054796
+        ],
+        "prove_s": [
+          2.5746516410000595,
+          2.597395289000019,
+          2.5453553059999194,
+          2.6378079859999843,
+          2.477619871999991
+        ],
+        "verify_s": [
+          0.023314623000032952,
+          0.02681519999998727,
+          0.021552982000002885,
+          0.024799473000030048,
+          0.022500745999991523
+        ]
+      },
+      "proof_json_bytes": 62170,
+      "proof_bytes": 11136,
+      "pk_bytes": 39916419,
+      "vk_bytes": 4167,
+      "srs_bytes": 131332,
+      "compiled_bytes": 2508,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "precision",
+      "variant": "logreg_i6_p8",
+      "hidden_layers": "none",
+      "n_params": 9,
+      "input_scale": 6,
+      "param_scale": 8,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 41,
+      "max_abs_score_error": 1.355717658996582,
+      "records": 100,
+      "logrows": 10,
+      "num_rows": 89,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.5619332449999774,
+      "first_prove_s": 2.5158794969999008,
+      "raw": {
+        "witness_s": [
+          0.020206616999985272,
+          0.01610906899998099,
+          0.49554918700005146,
+          0.025521485000012945,
+          0.014417241000046488
+        ],
+        "prove_s": [
+          2.5832163180000407,
+          2.619223411000007,
+          2.537092449000056,
+          2.539349275999939,
+          2.553966629999991
+        ],
+        "verify_s": [
+          0.024615049999965777,
+          0.03089332199999717,
+          0.023647789999927227,
+          0.02346147400010068,
+          0.020350992999965456
+        ]
+      },
+      "proof_json_bytes": 62126,
+      "proof_bytes": 11136,
+      "pk_bytes": 39916419,
+      "vk_bytes": 4167,
+      "srs_bytes": 131332,
+      "compiled_bytes": 2508,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "precision",
+      "variant": "logreg_i6_p12",
+      "hidden_layers": "none",
+      "n_params": 9,
+      "input_scale": 6,
+      "param_scale": 12,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 3,
+      "max_abs_score_error": 0.03335857391357422,
+      "records": 100,
+      "logrows": 10,
+      "num_rows": 89,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.596191613999963,
+      "first_prove_s": 2.4964410889999726,
+      "raw": {
+        "witness_s": [
+          0.023039505999804533,
+          0.017254268999977285,
+          0.016177739000113434,
+          0.406491712000161,
+          0.04198514100016837
+        ],
+        "prove_s": [
+          2.491321534000008,
+          2.7914461980001306,
+          2.6564225459999307,
+          2.6122326980000707,
+          2.288968135999994
+        ],
+        "verify_s": [
+          0.02009928100005709,
+          0.02027531899989299,
+          0.017920364000019617,
+          0.018555698999989545,
+          0.018012668999972448
+        ]
+      },
+      "proof_json_bytes": 62072,
+      "proof_bytes": 11136,
+      "pk_bytes": 39916419,
+      "vk_bytes": 4167,
+      "srs_bytes": 131332,
+      "compiled_bytes": 2508,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "precision",
+      "variant": "logreg_i6_p16",
+      "hidden_layers": "none",
+      "n_params": 9,
+      "input_scale": 6,
+      "param_scale": 16,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 2,
+      "max_abs_score_error": 0.006976127624511719,
+      "records": 100,
+      "logrows": 10,
+      "num_rows": 89,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 1.2679726769999888,
+      "first_prove_s": 2.1488973689999966,
+      "raw": {
+        "witness_s": [
+          0.014333601000089402,
+          0.01700514200001635,
+          0.02121885399992607,
+          0.03437585400001808,
+          0.04121817399982319
+        ],
+        "prove_s": [
+          2.868346916000064,
+          2.0325299090000044,
+          2.044245270999909,
+          2.07370750400014,
+          2.121640895000155
+        ],
+        "verify_s": [
+          0.020435163999991346,
+          0.019096113000159676,
+          0.018404840000130207,
+          0.01792642500004149,
+          0.017004131000021516
+        ]
+      },
+      "proof_json_bytes": 62109,
+      "proof_bytes": 11136,
+      "pk_bytes": 39916419,
+      "vk_bytes": 4167,
+      "srs_bytes": 131332,
+      "compiled_bytes": 2508,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "precision",
+      "variant": "logreg_i6_p20",
+      "hidden_layers": "none",
+      "n_params": 9,
+      "input_scale": 6,
+      "param_scale": 20,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 2,
+      "max_abs_score_error": 0.006649017333984375,
+      "records": 100,
+      "logrows": 10,
+      "num_rows": 89,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.4307099530001324,
+      "first_prove_s": 2.0693315030000576,
+      "raw": {
+        "witness_s": [
+          0.013989843999979712,
+          0.013294894000182467,
+          0.012958902000036687,
+          0.5877135450000424,
+          0.014215194000144038
+        ],
+        "prove_s": [
+          2.0896192449999944,
+          2.1032876130000204,
+          2.0874725880000824,
+          2.2039688550000847,
+          2.2037283149998075
+        ],
+        "verify_s": [
+          0.019535894000000553,
+          0.01775479599996288,
+          0.017696154000077513,
+          0.0178452790000847,
+          0.018508458000042083
+        ]
+      },
+      "proof_json_bytes": 62012,
+      "proof_bytes": 11136,
+      "pk_bytes": 39916419,
+      "vk_bytes": 4167,
+      "srs_bytes": 131332,
+      "compiled_bytes": 2508,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "precision",
+      "variant": "logreg_i8_p8",
+      "hidden_layers": "none",
+      "n_params": 9,
+      "input_scale": 8,
+      "param_scale": 8,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 41,
+      "max_abs_score_error": 1.363530158996582,
+      "records": 100,
+      "logrows": 10,
+      "num_rows": 89,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.4881130310000117,
+      "first_prove_s": 1.9952411720000782,
+      "raw": {
+        "witness_s": [
+          0.01373632800004998,
+          0.012807713000029253,
+          0.5957075470000746,
+          0.01861015400004362,
+          0.018324054999993677
+        ],
+        "prove_s": [
+          2.5603450220000923,
+          2.0741440699998748,
+          2.053061616999912,
+          2.0773051770001985,
+          2.2031483959999605
+        ],
+        "verify_s": [
+          0.020867600999963543,
+          0.02214869199997338,
+          0.018672271999776058,
+          0.020401901000013822,
+          0.0177979590000632
+        ]
+      },
+      "proof_json_bytes": 62188,
+      "proof_bytes": 11136,
+      "pk_bytes": 39916419,
+      "vk_bytes": 4167,
+      "srs_bytes": 131332,
+      "compiled_bytes": 2508,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "precision",
+      "variant": "logreg_i8_p12",
+      "hidden_layers": "none",
+      "n_params": 9,
+      "input_scale": 8,
+      "param_scale": 12,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 5,
+      "max_abs_score_error": 0.03564929962158203,
+      "records": 100,
+      "logrows": 10,
+      "num_rows": 89,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.8750251859999025,
+      "first_prove_s": 2.0877255720001813,
+      "raw": {
+        "witness_s": [
+          0.01705603000004885,
+          0.05199382900013916,
+          0.029360750000023472,
+          0.0177471819999937,
+          0.01828888799991546
+        ],
+        "prove_s": [
+          2.560102408000148,
+          2.1742268559999047,
+          2.0591150569998717,
+          2.302029163000043,
+          2.079756637000173
+        ],
+        "verify_s": [
+          0.019755473000031998,
+          0.018980712000029598,
+          0.019329760000118767,
+          0.018140094000045792,
+          0.017837364000115485
+        ]
+      },
+      "proof_json_bytes": 62099,
+      "proof_bytes": 11136,
+      "pk_bytes": 39916419,
+      "vk_bytes": 4167,
+      "srs_bytes": 131332,
+      "compiled_bytes": 2508,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "precision",
+      "variant": "logreg_i8_p16",
+      "hidden_layers": "none",
+      "n_params": 9,
+      "input_scale": 8,
+      "param_scale": 16,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.0030107498168945312,
+      "records": 100,
+      "logrows": 10,
+      "num_rows": 89,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.5211241940000946,
+      "first_prove_s": 2.1077606409999134,
+      "raw": {
+        "witness_s": [
+          0.014599099999941245,
+          0.015167926999993142,
+          0.7547836129999723,
+          0.018557392000047912,
+          0.014113310000084311
+        ],
+        "prove_s": [
+          2.065617156999906,
+          2.085413819999985,
+          2.139644868000005,
+          2.1830656249999265,
+          2.254590809000092
+        ],
+        "verify_s": [
+          0.02001500999995187,
+          0.019622027999957936,
+          0.02001167399998849,
+          0.018670557999939774,
+          0.017733496000118976
+        ]
+      },
+      "proof_json_bytes": 61836,
+      "proof_bytes": 11136,
+      "pk_bytes": 39916419,
+      "vk_bytes": 4167,
+      "srs_bytes": 131332,
+      "compiled_bytes": 2508,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "precision",
+      "variant": "logreg_i8_p20",
+      "hidden_layers": "none",
+      "n_params": 9,
+      "input_scale": 8,
+      "param_scale": 20,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.0017938613891601562,
+      "records": 100,
+      "logrows": 10,
+      "num_rows": 89,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.4991776590002246,
+      "first_prove_s": 2.130822911999985,
+      "raw": {
+        "witness_s": [
+          0.016388261999964016,
+          0.014793512000096598,
+          0.6805527430001348,
+          0.015847979000000123,
+          0.014594290999866644
+        ],
+        "prove_s": [
+          2.115310073999808,
+          2.84423414600019,
+          2.0991769390000172,
+          2.183341159999827,
+          2.1779137179998997
+        ],
+        "verify_s": [
+          0.022945016999983636,
+          0.021418612999923425,
+          0.019973434000121415,
+          0.018881694000128846,
+          0.01892179100013891
+        ]
+      },
+      "proof_json_bytes": 62213,
+      "proof_bytes": 11136,
+      "pk_bytes": 39916419,
+      "vk_bytes": 4167,
+      "srs_bytes": 131332,
+      "compiled_bytes": 2508,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "precision",
+      "variant": "logreg_i10_p8",
+      "hidden_layers": "none",
+      "n_params": 9,
+      "input_scale": 10,
+      "param_scale": 8,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 41,
+      "max_abs_score_error": 1.360600471496582,
+      "records": 100,
+      "logrows": 10,
+      "num_rows": 89,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.4982247580001058,
+      "first_prove_s": 2.2011006809998435,
+      "raw": {
+        "witness_s": [
+          0.014513495999835868,
+          0.01316345000009278,
+          0.5862008139999944,
+          0.01985860300010245,
+          0.021520298000041294
+        ],
+        "prove_s": [
+          2.249243177000153,
+          2.045717879999984,
+          2.059098898000002,
+          2.071293636000064,
+          2.113750459999892
+        ],
+        "verify_s": [
+          0.01999514499993893,
+          0.020642680000037217,
+          0.01994106200004353,
+          0.019688545000008162,
+          0.019130312000015692
+        ]
+      },
+      "proof_json_bytes": 62154,
+      "proof_bytes": 11136,
+      "pk_bytes": 39916419,
+      "vk_bytes": 4167,
+      "srs_bytes": 131332,
+      "compiled_bytes": 2508,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "precision",
+      "variant": "logreg_i10_p12",
+      "hidden_layers": "none",
+      "n_params": 9,
+      "input_scale": 10,
+      "param_scale": 12,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 5,
+      "max_abs_score_error": 0.03394031524658203,
+      "records": 100,
+      "logrows": 10,
+      "num_rows": 89,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 1.120910843000047,
+      "first_prove_s": 2.1179985070000384,
+      "raw": {
+        "witness_s": [
+          0.02244342299991331,
+          0.014811579000024722,
+          0.014918605000048046,
+          0.013578708999830269,
+          0.01453869399983887
+        ],
+        "prove_s": [
+          2.1631830050000644,
+          2.2749323800001093,
+          2.767979453999942,
+          2.153577056000131,
+          2.8275568050000857
+        ],
+        "verify_s": [
+          0.02033963799999583,
+          0.017295074000003297,
+          0.01857407400007105,
+          0.016396976999885737,
+          0.01750394500004404
+        ]
+      },
+      "proof_json_bytes": 62195,
+      "proof_bytes": 11136,
+      "pk_bytes": 39916419,
+      "vk_bytes": 4167,
+      "srs_bytes": 131332,
+      "compiled_bytes": 2508,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "precision",
+      "variant": "logreg_i10_p16",
+      "hidden_layers": "none",
+      "n_params": 9,
+      "input_scale": 10,
+      "param_scale": 16,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.0013608932495117188,
+      "records": 100,
+      "logrows": 10,
+      "num_rows": 89,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.4908953550000206,
+      "first_prove_s": 2.1717156310000973,
+      "raw": {
+        "witness_s": [
+          0.013561396000113746,
+          0.013016458000038256,
+          0.5497662089999267,
+          0.020710440999891944,
+          0.014749949999895762
+        ],
+        "prove_s": [
+          2.251253542000086,
+          2.2134541139998873,
+          2.220108798999945,
+          2.2265745109998534,
+          2.226639344999967
+        ],
+        "verify_s": [
+          0.021626321999974607,
+          0.019402326000090397,
+          0.0203539249998812,
+          0.01930636100019001,
+          0.01940782599990598
+        ]
+      },
+      "proof_json_bytes": 62022,
+      "proof_bytes": 11136,
+      "pk_bytes": 39916419,
+      "vk_bytes": 4167,
+      "srs_bytes": 131332,
+      "compiled_bytes": 2508,
+      "status": "ok"
+    },
+    {
+      "domain": "medical",
+      "axis": "precision",
+      "variant": "logreg_i10_p20",
+      "hidden_layers": "none",
+      "n_params": 9,
+      "input_scale": 10,
+      "param_scale": 20,
+      "scale_source": "grid",
+      "witness_failures": 0,
+      "claim_flips": 0,
+      "max_abs_score_error": 0.0004558563232421875,
+      "records": 100,
+      "logrows": 10,
+      "num_rows": 89,
+      "srs_source": "cached:ezkl_public_srs",
+      "setup_s": 0.5322258539999893,
+      "first_prove_s": 2.3383595049999713,
+      "raw": {
+        "witness_s": [
+          0.014499319000151445,
+          0.014081434999980047,
+          0.5173105750000104,
+          0.014243676999967647,
+          0.014437439999937851
+        ],
+        "prove_s": [
+          2.221634421999852,
+          2.1899567550001393,
+          2.1764245950000713,
+          2.58453219099988,
+          2.402562751000005
+        ],
+        "verify_s": [
+          0.021647573000109332,
+          0.021719621000102052,
+          0.020141015999797673,
+          0.019596848999981376,
+          0.0186690959999396
+        ]
+      },
+      "proof_json_bytes": 61960,
+      "proof_bytes": 11136,
+      "pk_bytes": 39916419,
+      "vk_bytes": 4167,
+      "srs_bytes": 131332,
+      "compiled_bytes": 2508,
+      "status": "ok"
+    }
+  ]
+}

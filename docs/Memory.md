@@ -5,13 +5,13 @@
 ---
 
 ## Last Updated
-21 December 2026 — Phases 3 and 4 verified on real artifacts (73 tests pass; local service -> verifier curl run gave valid=true, claim_holds=false for the high-risk financial sample). Phase 5 frontend written and tested in a sandbox (13 unit tests, production build OK); browser run on the real services pending.
+21 December 2026 — Phase 5 committed (50d1960, 79 tests; both domains work in the browser). Phase 6 benchmark harness written and tested on a synthetic domain; real run pending.
 
 ## Project
 Privacy-Preserving Medical/Financial Risk Prediction using ZKML. This is the **major project**; there is no minor project in this plan.
 
 ## Current Phase
-**Phase 5 — React Frontend** (code written; real browser run and commit pending). Phases 1 to 4 are complete.
+**Phase 6 — Benchmarking** (harness written; the real run and results review pending). Phases 1 to 5 are complete.
 
 ## Completed
 - Planning docs (PRD, Architecture, Rules, Phases, Design) written and reviewed three times (raw-data boundary, claim-only circuit, derived claim, model pinning, CV wording, test-circuit locations).
@@ -52,13 +52,18 @@ Privacy-Preserving Medical/Financial Risk Prediction using ZKML. This is the **m
 - Phase 4 verified on real artifacts: 73 tests pass (verifier + real gate incl. altered-weights circuits under tests/circuits/<domain>/altered). Real end to end curl run: local service then verifier returned {claim: 'Credit risk is not below the threshold', claim_holds: false, valid: true} for the financial high_risk sample.
 - Phase 5 code: `frontend/` (React 18 + Vite 5, plain fetch, hooks only). Fetches the schema from GET http://127.0.0.1:5001/domains; sends { domain, record } only to the local service; relays exactly { domain, proof, public_output } to http://127.0.0.1:5002/verify (src/api/verifier.js cannot see the record). Pipeline status (inference + proving share one state because they are one request), proof console, three result states, 'Local prover not reachable on this device' error with retry, verifier-unreachable retry without re-proving, inline validation, example loader (public dataset rows copied from client/sample_records by scripts/copy-samples.mjs). Vite dev port is fixed at 5173 (strictPort) to match the services' CORS origins. 13 vitest tests; tests/test_phase5_done.py checks structure/rules and runs them.
 
+- Phase 5 committed (50d1960); 79 tests pass; browser run confirmed both domains: financial high_risk sample shows 'Verified, not below the threshold' (public output all zeros), medical borderline shows 'Verified, below the threshold' (public output starts 01).
+- Phase 6 code: `benchmarks/run_benchmarks.py` (axes: model_size = frozen logreg + benchmark-only networks nn_8/16/32/64/8_4/32_16 trained on train+val; precision = frozen logreg over input scale {3,4,6,8,10} x param scale {8,12,16,20}; per variant: scale check on 100 train+val records, setup, witness, first (cold) prove + repeats, verify >=5, proof/pk/vk/SRS sizes; failures recorded as `failed:<ClassName>`; results rewritten after each variant), `benchmarks/make_charts.py` (matplotlib: model size, precision heatmaps, circuit size), `circuit/compile.py` refactored (evaluate_scales, best_valid), `tests/test_benchmarks.py` (7 tests pass on a synthetic domain), `tests/test_phase6_done.py` (real results gate; checks CSV medians recompute from raw repeats, no insecure SRS, circuit/ dirs untouched).
+
 ## In Progress
-- Phase 5: unzip phase5.zip, `cd frontend && npm install`, run the three processes, complete the flow in the browser for both domains, run pytest, commit.
+- Phase 6: unzip phase6.zip, `pip install matplotlib`, run `python benchmarks/run_benchmarks.py --quick --domain financial` first, then the full run; review results and charts; run tests/test_phase6_done.py; commit results (CSV, JSON, PNG).
+- Optional polish: add `label` to Pima features in config (BMI, Diabetes pedigree function) and real German Credit category labels (check against Gromping 2019).
 - Loose end from Phase 1: confirm the Pima CC0 licence on the Kaggle page and fix the last line of the medical report if it differs.
 
 ## Next Steps
-1. Finish Phase 5 sign-off.
-2. Phase 6: `benchmarks/run_benchmarks.py` measuring proof time, verification time and proof size across model sizes (variants under benchmarks/circuits/<domain>/<variant>/), EZKL scale settings and both domains. Variants must never touch circuit/<domain>/. Results (CSV/JSON + charts) only from real runs; never fabricate numbers. Note that circuit size here depends on logrows and the number of range-check columns, so report those too. Informal numbers so far: financial 1.5 s prove / 0.013 s verify / 26.9 KB; medical 2.0 s / 0.017 s / 62.1 KB.
+1. Finish Phase 6: real run, review, commit.
+2. Phase 7: boundary tests (score exactly at / just above / just below the threshold under quantisation, per domain, using the test-only variant for scores and the shipped circuit for claims), cross-domain safety (already covered in tests), privacy boundary tests (already covered: local service refuses non-local connections; verifier rejects extra fields), fix any bug found, README and technical docs.
+3. Phase 8: report, paper (every number from real runs), demo script covering both domains.
 
 ## Key Decisions Made
 - **Phase 2: option A.** Standardisation is folded into the first layer, so the circuit input is raw-unit numeric values (after imputation) plus one-hot columns. Imputation and one-hot encoding stay outside the proof. Fallback to option B only if decisions mismatch on the full test set.
@@ -76,6 +81,7 @@ Privacy-Preserving Medical/Financial Risk Prediction using ZKML. This is the **m
 - Both selected models are logistic regression, so circuits will be small.
 
 ## Known Gotchas / Things to Remember
+- **Benchmark caveats to state in the report:** timings are from one machine; prove/verify include key and SRS loading from disk; the first prove per variant is cold and reported separately; peak memory was not measured; benchmark networks are not selected and have no accuracy figures; proof size depends on the circuit settings (columns, logrows) as well as model size; first use of a new logrows downloads its SRS.
 - **EZKL error messages can contain private inputs** (a failed `prove()` echoed the witness). Never log or return `str(exception)` in the client or service; log only the exception class name.
 - **`ezkl.prove()` returns a dict with only `instances` and a hex `proof`; that dict does NOT verify.** Read the proof FILE it writes (full format: protocol, instances, proof, hex_proof, split, pretty_public_inputs, timestamp, version) and send that as the `proof` payload. The proof file contains no private inputs (`pretty_public_inputs.inputs` is empty).
 - `gen_witness` accepts the input as an inline JSON string (no input file). `prove` needs a witness FILE containing the private inputs, so it is written to /dev/shm (RAM-backed; override with ZK_TMPDIR) and deleted in a `finally`. On systems without /dev/shm it falls back to the system temp dir, briefly.
